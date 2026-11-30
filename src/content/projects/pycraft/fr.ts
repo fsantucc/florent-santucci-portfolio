@@ -15,6 +15,10 @@ export const fr: ProjectContent = {
     { label: "Technique", value: "Python (bibliothèque standard) · HTML · CSS · JavaScript" },
     { label: "Contenu", value: "4 actes · 13 régions · 43 niveaux" },
   ],
+  coverVideo: {
+    title: "PyCraft — l'aperçu du jeu",
+    caption: "La bande-annonce qui s'ouvre au lancement du jeu, enregistrée dans le jeu lui-même. Vidéo sans son.",
+  },
   blocks: [
     {
       type: "note",

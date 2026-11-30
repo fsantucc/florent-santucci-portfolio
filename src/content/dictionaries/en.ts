@@ -192,6 +192,9 @@ const en: Dictionary = {
     liveLoad: "Explore the live site",
     liveOpen: "Open",
     liveHint: "The real site, not a screenshot: scroll inside the window (in French).",
+    videoPlay: "Play",
+    videoPause: "Pause",
+    videoBadge: "Video",
   },
   aboutPage: {
     title: "About",

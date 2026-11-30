@@ -100,6 +100,16 @@ puis `node scripts/og/render.cjs /tmp/og.html public/og/pycraft.png` (Playwright
 numéro « 0X / 06 » en haut à gauche est à mettre à jour sur toutes les images quand on
 ajoute un projet.
 
+### Vidéo d'en-tête d'une étude de cas
+
+Un projet peut afficher une vraie vidéo en tête de son étude de cas : `coverVideo` dans
+son `meta.ts` (fichiers dans `public/video/`) et les textes `coverVideo` dans `fr.ts` / `en.ts`.
+La vidéo est muette, en boucle, lancée seulement à l'écran, jamais automatiquement si le
+visiteur préfère réduire les animations, avec un bouton Pause / Lecture.
+
+PyCraft utilise sa bande-annonce, capturée dans le vrai jeu avec `scripts/video/` (mode
+d'emploi en tête de `record.cjs`). Viser 1600 × 900 et moins de 5 Mo.
+
 ### Ajouter le CV PDF
 
 Déposer le fichier sous **`public/cv/florent-santucci-cv.pdf`**. Le bouton

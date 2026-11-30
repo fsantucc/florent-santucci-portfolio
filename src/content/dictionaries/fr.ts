@@ -195,6 +195,9 @@ const fr = {
     liveLoad: "Explorer le site en direct",
     liveOpen: "Ouvrir",
     liveHint: "Le vrai site, pas une capture : faites défiler à l'intérieur de la fenêtre.",
+    videoPlay: "Lecture",
+    videoPause: "Pause",
+    videoBadge: "Vidéo",
   },
   aboutPage: {
     title: "À propos",

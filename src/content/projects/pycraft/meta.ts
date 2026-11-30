@@ -9,6 +9,8 @@ export const meta: ProjectMeta = {
   variant: "pycraft",
   cover: "pycraft-world",
   externalUrl: "https://github.com/fsantucci13/pycraft",
+  // Bande-annonce du jeu, capturée image par image dans le vrai jeu (scripts/video/)
+  coverVideo: { src: "/video/pycraft-apercu.mp4", poster: "/video/pycraft-apercu.jpg", width: 1600, height: 900 },
   // Monde en blocs : nuit, herbe, or des « plans » de classes
   theme: {
     bg: "#0e1316",

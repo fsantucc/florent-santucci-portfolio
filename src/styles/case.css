@@ -1138,3 +1138,130 @@
   font-weight: 500;
   color: var(--cs-accent);
 }
+
+/* Vidéo d'en-tête (vraie vidéo du projet) */
+.cs__cover--video {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: clamp(0.75rem, 3vw, 3rem);
+}
+
+.cv {
+  width: 100%;
+  min-width: 0;
+  max-width: 1180px;
+  margin: 0;
+}
+
+.cv__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: 2.75rem;
+  padding: 0 var(--s-2) 0 var(--s-4);
+  background: #1b2328;
+  border-radius: 8px 8px 0 0;
+  font-family: var(--ff-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-mono);
+  color: #95a3ab;
+}
+
+.cv__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.cv__dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34434c;
+}
+
+.cv__title {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cv__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  text-transform: uppercase;
+  color: #5f6f78;
+}
+
+.cv__badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cv__badge[data-on="true"] {
+  color: var(--cs-accent, #7dd78f);
+}
+
+.cv__toggle {
+  min-width: 5.5rem;
+  min-height: 2rem;
+  padding: 0 var(--s-3);
+  border: 1px solid #34434c;
+  border-radius: 999px;
+  background: transparent;
+  color: #e8eef1;
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cv__toggle:hover {
+  border-color: var(--cs-accent, #7dd78f);
+  color: var(--cs-accent, #7dd78f);
+}
+
+.cv__toggle:focus-visible {
+  outline: 2px solid var(--cs-accent, #7dd78f);
+  outline-offset: 2px;
+}
+
+.cv__frame {
+  overflow: hidden;
+  background: #000;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2.4rem 5rem -2rem rgba(0, 0, 0, 0.6), 0 0 0 1px #24313a;
+}
+
+.cv__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.cv__caption {
+  margin-top: var(--s-3);
+  font-family: var(--ff-mono);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-mono);
+  color: var(--cs-muted);
+}
+
+@media (max-width: 40rem) {
+  .cv__dots {
+    display: none;
+  }
+
+  .cv__title {
+    justify-content: flex-start;
+  }
+}

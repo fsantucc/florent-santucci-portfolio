@@ -15,6 +15,10 @@ export const en: ProjectContent = {
     { label: "Tech", value: "Python (standard library) · HTML · CSS · JavaScript" },
     { label: "Content", value: "4 acts · 13 regions · 43 levels" },
   ],
+  coverVideo: {
+    title: "PyCraft — the game's trailer",
+    caption: "The trailer that opens when the game starts, recorded in the game itself. The game is in French. No sound.",
+  },
   blocks: [
     {
       type: "note",

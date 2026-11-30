@@ -10,6 +10,7 @@ import { href } from "@/lib/routes";
 import { NextLineSite } from "@/components/visuals/NextLine";
 import { CaseBlock } from "./Blocks";
 import { CaseToc } from "./CaseToc";
+import { CaseVideo } from "./CaseVideo";
 import { LiveSite } from "./LiveSite";
 
 export function CaseStudyView({ project, locale }: { project: Project; locale: Locale }) {
@@ -75,8 +76,15 @@ export function CaseStudyView({ project, locale }: { project: Project; locale: L
               )}
             </dl>
           </div>
-          <div className={`cs__cover${project.liveUrl ? " cs__cover--live" : ""}`}>
-            {project.liveUrl ? (
+          <div className={`cs__cover${project.liveUrl ? " cs__cover--live" : ""}${project.coverVideo ? " cs__cover--video" : ""}`}>
+            {project.coverVideo && c.coverVideo ? (
+              <CaseVideo
+                {...project.coverVideo}
+                title={c.coverVideo.title}
+                caption={c.coverVideo.caption}
+                labels={{ play: t.casePage.videoPlay, pause: t.casePage.videoPause, badge: t.casePage.videoBadge }}
+              />
+            ) : project.liveUrl ? (
               <LiveSite
                 url={project.liveUrl}
                 poster={<NextLineSite />}

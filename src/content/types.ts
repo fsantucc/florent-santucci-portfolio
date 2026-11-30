@@ -44,6 +44,8 @@ export interface ProjectMeta {
   externalUrl?: string;
   /** Si présent : l'étude de cas affiche le vrai site, défilable, dans une fenêtre. */
   liveUrl?: string;
+  /** Si présent : l'en-tête de l'étude de cas montre une vraie vidéo du projet (fichiers dans /public). */
+  coverVideo?: { src: string; poster: string; width: number; height: number };
 }
 
 export type Block =
@@ -77,6 +79,8 @@ export interface ProjectContent {
   headline: string;
   intro: string;
   facts: { label: string; value: string }[];
+  /** Textes de la vidéo d'en-tête (si meta.coverVideo). */
+  coverVideo?: { title: string; caption: string };
   blocks: Block[];
 }
 
