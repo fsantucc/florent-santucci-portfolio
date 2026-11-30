@@ -41,7 +41,7 @@ export const en: ProjectContent = {
         "The game reuses the concepts of the subjects, never their exercises: it supports the curriculum without giving away the answers.",
       ],
     },
-    { type: "visual", id: "world", visual: "pycraft-world", caption: "The same program: in the editor on the left, replayed in the world on the right.", wide: true },
+    { type: "visual", id: "world", visual: "pycraft-interface", caption: "In-game screenshot, level 4.1. The program on the left, the world replaying it in the centre, the lesson and its seven steps on the right.", wide: true },
     {
       type: "table",
       id: "mapping",
@@ -60,6 +60,7 @@ export const en: ProjectContent = {
       ],
       caption: "Excerpt of the mappings described in the game's README.",
     },
+    { type: "visual", id: "scenes", visual: "pycraft-scenes", caption: "Three captures of the world, at the end of the demonstration of three levels (4.1, 6.1 and 11.4). The game is in French.", wide: true },
     {
       type: "text",
       id: "how",
@@ -70,7 +71,7 @@ export const en: ProjectContent = {
         "Each mission is checked by hidden tests with random values: copying an output is not enough. The game gives progressive hints, never the solution.",
       ],
     },
-    { type: "visual", id: "acts", visual: "pycraft-acts", caption: "Four acts, one per subject of the curriculum, and a grand finale mixing them." },
+    { type: "visual", id: "acts", visual: "pycraft-map", caption: "The world map in the game: one act per curriculum subject, split into regions, levels and bosses." },
     {
       type: "list",
       id: "choices",

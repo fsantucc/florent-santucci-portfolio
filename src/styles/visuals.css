@@ -1519,463 +1519,98 @@
 }
 
 /* --- PyCraft --------------------------------------------------------------- */
-/* Monde en blocs : nuit, herbe, plan holographique cyan, or des liens. */
+/* Vraies captures du jeu (public/projects/pycraft/), dans une fenêtre sombre. */
 
-.pc-world {
-  display: grid;
-  grid-template-columns: 25em 1fr;
-  gap: 1em;
-  padding: 1em;
-  border-radius: 0.6em;
-  background: #0b1013;
-  color: #e8eef1;
-  box-shadow: 0 0 0 1px #24313a;
-}
-
-.pc-editor {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  border-radius: 0.4em;
-  background: #10171b;
-  box-shadow: 0 0 0 1px #1d2830;
-  overflow: hidden;
-}
-
-.pc-editor__tabs {
-  display: flex;
-  font-family: var(--ff-mono);
-  font-size: 0.7em;
-  color: #6f7f88;
-  border-bottom: 1px solid #1d2830;
-}
-
-.pc-editor__tabs span {
-  padding: 0.7em 1.1em;
-}
-
-.pc-editor__tabs .is-active {
-  color: #e8eef1;
-  background: #0b1013;
-  box-shadow: inset 0 2px 0 #7dd78f;
-}
-
-.pc-editor__code {
+.pc-shot {
   margin: 0;
-  padding: 0.8em 0;
-  font-family: var(--ff-mono);
-  font-size: 0.78em;
-  line-height: 1.75;
-  white-space: pre;
-  color: #c9d3d8;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: #0e1316;
+  box-shadow: 0 2.4em 5em -2em rgba(0, 0, 0, 0.55), 0 0 0 1px #24313a;
 }
 
-.pc-editor__line {
-  display: grid;
-  grid-template-columns: 2.6em 1fr;
-}
-
-.pc-editor__line.is-current {
-  background: rgb(125 215 143 / 0.12);
-  box-shadow: inset 2px 0 0 #7dd78f;
-}
-
-.pc-editor__num {
-  padding-right: 0.9em;
-  text-align: right;
-  color: #45535b;
-}
-
-.pc-editor__player {
+.pc-shot__bar {
   display: flex;
   align-items: center;
   gap: 0.9em;
-  padding: 0.7em 1em;
-  font-size: 0.72em;
-  color: #6f7f88;
-  border-top: 1px solid #1d2830;
-}
-
-.pc-editor__player .is-on {
-  color: #0b1013;
-  background: #7dd78f;
-  border-radius: 0.25em;
-  padding: 0.1em 0.45em;
-}
-
-.pc-editor__track {
-  flex: 1;
-  height: 0.3em;
-  border-radius: 1em;
-  background: #1d2830;
-}
-
-.pc-editor__track b {
-  display: block;
-  width: 82%;
-  height: 100%;
-  border-radius: inherit;
-  background: #7dd78f;
-}
-
-.pc-scene {
-  position: relative;
-  min-height: 24em;
-  border-radius: 0.4em;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 80% 10%, rgb(111 211 255 / 0.12), transparent 40%),
-    linear-gradient(#0f1a22, #142430 70%);
-}
-
-.pc-scene__zone {
-  position: absolute;
-  top: 1.2em;
-  left: 1.4em;
+  height: 2.2em;
+  padding: 0 0.9em;
+  background: #1b2328;
   font-family: var(--ff-mono);
-  font-size: 0.62em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6fd3ff;
-}
-
-.pc-plan {
-  position: absolute;
-  top: 3em;
-  left: 1.4em;
-  display: grid;
-  gap: 0.25em;
-  min-width: 9em;
-  padding: 0.8em 1em;
-  border: 1px dashed #6fd3ff;
-  border-radius: 0.3em;
-  background:
-    repeating-linear-gradient(0deg, rgb(111 211 255 / 0.06) 0 1px, transparent 1px 0.6em),
-    rgb(111 211 255 / 0.06);
-  color: #bfeaff;
-  font-family: var(--ff-mono);
-}
-
-.pc-plan__kind {
-  font-size: 0.6em;
-  color: #6fd3ff;
-}
-
-.pc-plan b {
-  font-size: 1.05em;
-  font-weight: 600;
-  color: #e8f8ff;
-}
-
-.pc-plan__row {
-  font-size: 0.66em;
-  color: #8fc9e3;
-}
-
-.pc-scene__beam {
-  position: absolute;
-  top: 7.4em;
-  left: 11em;
-  width: 7em;
-  height: 6em;
-  color: #6fd3ff;
-  opacity: 0.7;
-}
-
-.pc-entity {
-  position: absolute;
-  left: 17em;
-  bottom: 5.2em;
-  display: grid;
-  justify-items: center;
-  gap: 0.35em;
-  width: 7em;
-}
-
-.pc-entity__cube {
-  width: 4.4em;
-  height: auto;
-}
-
-.pc-cube__top {
-  fill: #8fe39d;
-}
-
-.pc-cube__left {
-  fill: #4ea35d;
-}
-
-.pc-cube__right {
-  fill: #36803f;
-}
-
-.pc-entity__label {
-  font-family: var(--ff-mono);
-  font-size: 0.64em;
-  padding: 0.15em 0.5em;
-  border-radius: 0.2em;
-  background: #0b1013;
-  color: #e8eef1;
-  white-space: nowrap;
-}
-
-.pc-entity__hp {
-  width: 5em;
-  height: 0.35em;
-  border-radius: 1em;
-  background: #2b3a43;
-}
-
-.pc-entity__hp i {
-  display: block;
-  width: 80%;
-  height: 100%;
-  border-radius: inherit;
-  background: #ff8a7a;
-}
-
-.pc-entity__bubble,
-.pc-entity__say {
-  position: absolute;
-  font-family: var(--ff-mono);
-  font-size: 0.64em;
-  white-space: nowrap;
-  border-radius: 0.4em;
-  padding: 0.35em 0.6em;
-}
-
-.pc-entity__bubble {
-  bottom: 100%;
-  margin-bottom: 1.6em;
-  background: #f2c14e;
-  color: #1a1406;
-  font-weight: 600;
-}
-
-.pc-entity__say {
-  top: 0.4em;
-  left: 100%;
-  margin-left: -0.6em;
-  background: #e8eef1;
-  color: #0b1013;
-}
-
-.pc-entity__say::before {
-  content: "";
-  position: absolute;
-  left: -0.35em;
-  top: 50%;
-  border: 0.35em solid transparent;
-  border-right-color: #e8eef1;
-  border-left: 0;
-  transform: translateY(-50%);
-}
-
-.pc-stack {
-  position: absolute;
-  right: 1.4em;
-  bottom: 4.6em;
-  display: grid;
-  gap: 0.25em;
-  justify-items: stretch;
-  width: 7.4em;
-  font-family: var(--ff-mono);
-}
-
-.pc-stack__title {
-  margin-bottom: 0.3em;
-  font-size: 0.6em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.75em;
   color: #95a3ab;
-  text-align: center;
 }
 
-.pc-stack__block {
-  padding: 0.5em 0.6em;
-  font-size: 0.66em;
-  text-align: center;
-  background: #2b3a43;
-  box-shadow: inset 0 -0.3em 0 rgb(0 0 0 / 0.25);
-  color: #c9d3d8;
+.pc-shot__bar i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: #34434c;
 }
 
-.pc-stack__block.is-top {
-  background: #f2c14e;
-  color: #1a1406;
-  font-weight: 600;
-}
-
-.pc-scene__ground {
-  position: absolute;
-  inset: auto 0 2.4em;
-  height: 2.6em;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 1.9em, rgb(0 0 0 / 0.18) 1.9em 2em),
-    linear-gradient(#5fbf6e 0 0.55em, #6b4a2f 0.55em);
-}
-
-.pc-scene__log {
-  position: absolute;
-  inset: auto 0 0;
-  margin: 0;
-  height: 2.4em;
-  display: flex;
-  align-items: center;
-  gap: 0.8em;
-  padding: 0 1.4em;
-  font-family: var(--ff-mono);
-  font-size: 0.66em;
-  color: #c9d3d8;
-  background: #0b1013;
-  border-top: 1px solid #24313a;
+.pc-shot__bar span {
+  margin-left: 0.4em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.pc-scene__log span {
-  color: #7dd78f;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.pc-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-/* Les quatre actes */
-.pc-acts {
+.pv--cover .pc-shot__bar {
+  display: none;
+}
+
+/* Trois scènes du monde côte à côte */
+.pc-scenes {
   display: grid;
-  gap: 0.8em;
-  padding: 1.4em;
-  border-radius: 0.6em;
-  background: #0b1013;
-  color: #e8eef1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1em;
+}
+
+.pc-scene-card {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: #141c21;
   box-shadow: 0 0 0 1px #24313a;
 }
 
-.pc-acts__list {
+.pc-scene-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pc-scene-card figcaption {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.8em;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 0.25em;
+  padding: 0.8em 0.9em 0.9em;
+  color: #e8eef1;
+  font-size: 0.85em;
 }
 
-.pc-act {
-  display: grid;
-  align-content: start;
-  gap: 0.5em;
-  padding: 1.1em;
-  border-radius: 0.4em;
-  background: #10171b;
-  box-shadow: 0 0 0 1px #1d2830;
-}
-
-.pc-act__blocks {
-  display: flex;
-  gap: 0.2em;
-  height: 1em;
-  margin-bottom: 0.4em;
-}
-
-.pc-act__blocks i {
-  width: 1em;
-  height: 1em;
-  background: #5fbf6e;
-  box-shadow: inset 0 0.3em 0 #8fe39d, inset 0 -0.25em 0 #36803f;
-}
-
-.pc-act__n {
+.pc-scene-card code {
   font-family: var(--ff-mono);
-  font-size: 0.66em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.85em;
   color: #7dd78f;
 }
 
-.pc-act__name {
-  font-size: 1.15em;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.pc-act__subject {
-  font-family: var(--ff-mono);
-  font-size: 0.7em;
+.pc-scene-card span {
   color: #95a3ab;
 }
 
-.pc-act__notions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3em;
-  margin-top: 0.4em;
-}
-
-.pc-act__notions span {
-  font-family: var(--ff-mono);
-  font-size: 0.62em;
-  padding: 0.25em 0.5em;
-  border-radius: 0.2em;
-  background: #1d2830;
-  color: #c9d3d8;
-}
-
-.pc-acts__finale {
-  display: flex;
-  align-items: baseline;
-  gap: 0.8em;
-  padding: 0.9em 1.1em;
-  border-radius: 0.4em;
-  border: 1px solid #f2c14e;
-  background: rgb(242 193 78 / 0.08);
-}
-
-.pc-acts__finale b {
-  color: #f2c14e;
-  font-weight: 600;
-}
-
-.pc-acts__finale span {
-  font-size: 0.8em;
-  color: #c9d3d8;
-}
-
-.pc-acts__finale .pc-acts__total {
-  margin-left: auto;
-  font-family: var(--ff-mono);
-  font-size: 0.7em;
-  color: #95a3ab;
-}
-
-/* Petits conteneurs (mobile) : on empile */
 @container (max-width: 36rem) {
-  .pc-world {
+  .pc-scenes {
     grid-template-columns: 1fr;
-    font-size: 1.8em;
+    font-size: 2.6em;
   }
 
-  .pc-scene {
-    min-height: 26em;
-  }
-
-  .pc-entity {
-    left: 11em;
-  }
-
-  .pc-scene__beam {
-    left: 11.2em;
-    width: 3.2em;
-    height: 5.6em;
-  }
-
-  .pc-stack {
-    width: 6.6em;
-  }
-
-  .pc-acts__list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .pc-acts {
-    font-size: 1.7em;
+  .pc-shot__bar {
+    font-size: 1.4em;
   }
 }

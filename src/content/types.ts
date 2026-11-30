@@ -19,8 +19,9 @@ export type VisualKey =
   | "nexus-system"
   | "pyra-flow"
   | "pyra-terminal"
-  | "pycraft-world"
-  | "pycraft-acts";
+  | "pycraft-interface"
+  | "pycraft-scenes"
+  | "pycraft-map";
 
 export interface ProjectTheme {
   bg: string;

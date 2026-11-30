@@ -5,7 +5,7 @@ import { LocalFlowSerp, LocalFlowStructure } from "./LocalFlow";
 import { NextLineOffer, NextLineSite, NextLineStack } from "./NextLine";
 import { NexusDashboard } from "./NexusDashboard";
 import { NexusSystem } from "./NexusSystem";
-import { PycraftActs, PycraftWorld } from "./PyCraft";
+import { PycraftInterface, PycraftMap, PycraftScenes } from "./PyCraft";
 import { PyraFlow, PyraTerminal } from "./Pyra";
 
 interface ProjectVisualProps {
@@ -29,10 +29,12 @@ export function ProjectVisual({ visual, locale, cover = false }: ProjectVisualPr
         return <NextLineOffer />;
       case "nextline-stack":
         return <NextLineStack />;
-      case "pycraft-world":
-        return <PycraftWorld locale={locale} />;
-      case "pycraft-acts":
-        return <PycraftActs locale={locale} />;
+      case "pycraft-interface":
+        return <PycraftInterface locale={locale} cover={cover} />;
+      case "pycraft-scenes":
+        return <PycraftScenes locale={locale} />;
+      case "pycraft-map":
+        return <PycraftMap locale={locale} />;
       case "aurora-identity":
         return <AuroraIdentity />;
       case "aurora-home":

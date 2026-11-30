@@ -41,7 +41,7 @@ export const fr: ProjectContent = {
         "Le jeu reprend les notions des sujets, jamais leurs exercices : il accompagne le cursus sans en donner les réponses.",
       ],
     },
-    { type: "visual", id: "world", visual: "pycraft-world", caption: "Le même programme : à gauche dans l'éditeur, à droite rejoué dans le monde.", wide: true },
+    { type: "visual", id: "world", visual: "pycraft-interface", caption: "Capture du jeu, niveau 4.1. À gauche le programme, au centre le monde qui le rejoue, à droite la leçon et ses sept étapes.", wide: true },
     {
       type: "table",
       id: "mapping",
@@ -60,6 +60,7 @@ export const fr: ProjectContent = {
       ],
       caption: "Extrait des correspondances décrites dans le README du jeu.",
     },
+    { type: "visual", id: "scenes", visual: "pycraft-scenes", caption: "Trois captures du monde, à la fin de la démonstration de trois niveaux (4.1, 6.1 et 11.4).", wide: true },
     {
       type: "text",
       id: "how",
@@ -70,7 +71,7 @@ export const fr: ProjectContent = {
         "Chaque mission est vérifiée par des tests cachés aux valeurs aléatoires : recopier une sortie ne suffit pas. Le jeu donne des indices progressifs, jamais la solution.",
       ],
     },
-    { type: "visual", id: "acts", visual: "pycraft-acts", caption: "Quatre actes, un par sujet du cursus, et une grande finale qui les mélange." },
+    { type: "visual", id: "acts", visual: "pycraft-map", caption: "La carte du monde dans le jeu : un acte par sujet du cursus, découpé en régions, niveaux et boss." },
     {
       type: "list",
       id: "choices",

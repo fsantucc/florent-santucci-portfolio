@@ -7,11 +7,11 @@ export const meta: ProjectMeta = {
   status: "real",
   categories: ["programming", "dev", "uxui"],
   variant: "pycraft",
-  cover: "pycraft-world",
+  cover: "pycraft-interface",
   externalUrl: "https://github.com/fsantucci13/pycraft",
   // Bande-annonce du jeu, capturée image par image dans le vrai jeu (scripts/video/)
   coverVideo: { src: "/video/pycraft-apercu.mp4", poster: "/video/pycraft-apercu.jpg", width: 1600, height: 900 },
-  // Monde en blocs : nuit, herbe, or des « plans » de classes
+  // Captures du jeu : public/projects/pycraft/ — Monde en blocs : nuit, herbe, or des « plans » de classes
   theme: {
     bg: "#0e1316",
     ink: "#e8eef1",
@@ -22,15 +22,3 @@ export const meta: ProjectMeta = {
   },
 };
 
-/** Programme d'exemple montré dans le visuel « pycraft-world » (correspondances tirées du README du jeu). */
-export const pycraftSample = `class Zombie:
-    def __init__(self) -> None:
-        self.health = 100
-
-    def hit(self, damage: int) -> None:
-        self.health -= damage
-        print("Aïe !")
-
-
-z = Zombie()
-z.hit(20)`;
