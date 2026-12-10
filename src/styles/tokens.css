@@ -1,0 +1,99 @@
+/* ==========================================================================
+   DESIGN TOKENS — direction « Tri »
+   Toutes les valeurs visuelles du site partent d'ici.
+   ========================================================================== */
+
+:root {
+  /* — Couleurs — */
+  --paper: #edebe6;          /* fond principal : papier chaud */
+  --paper-2: #e3e0d9;        /* fond secondaire */
+  --paper-3: #d9d5cc;
+  --ink: #151514;            /* texte principal : graphite */
+  --ink-2: #33322f;          /* texte fort secondaire */
+  --muted: #64625d;          /* texte secondaire — AA sur --paper (5.2:1) */
+  --line: #cfcac0;           /* filets */
+  --line-strong: #9e998f;
+  --accent: #e5421e;         /* vermillon : graphismes, grands éléments */
+  --accent-ink: #b0300f;     /* vermillon pour petit texte — AA sur --paper */
+  --night: #111110;          /* sections sombres */
+  --night-2: #1c1c1a;
+  --night-line: #34332f;
+  --night-muted: #a19d94;    /* AA sur --night */
+  --focus: #1f3cff;          /* anneau de focus : bleu franc, jamais confondu avec l'accent */
+
+  /* Métal (élément signature) */
+  --metal-hi: #f6f5f1;
+  --metal-mid: #b9b6ae;
+  --metal-lo: #4b4a46;
+
+  /* — Typographie — */
+  --ff-display: var(--font-display), "Archivo", "Archivo Black", "Arial Narrow", sans-serif;
+  --ff-serif: var(--font-serif), "Instrument Serif", "Times New Roman", serif;
+  --ff-sans: var(--font-sans), "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --ff-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --t-micro: 0.6875rem;                          /* 11px — métadonnées mono */
+  --t-mono: 0.75rem;                             /* 12px */
+  --t-small: 0.875rem;                           /* 14px */
+  --t-body: 1.0625rem;                           /* 17px */
+  --t-lead: clamp(1.1875rem, 0.95rem + 0.9vw, 1.625rem);
+  --t-h4: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+  --t-h3: clamp(1.5rem, 1.1rem + 1.4vw, 2.375rem);
+  --t-h2: clamp(2.25rem, 1.2rem + 4vw, 5rem);
+  --t-h1: clamp(3rem, 1rem + 8vw, 9rem);
+  --t-mega: clamp(3.25rem, 0.5rem + 11.2vw, 15.5rem);
+
+  --lh-tight: 0.92;
+  --lh-snug: 1.12;
+  --lh-body: 1.6;
+
+  --tracking-mono: 0.04em;
+  --tracking-display: -0.025em;
+
+  /* Largeurs Archivo (axe wdth) */
+  --wdth-condensed: 62;
+  --wdth-normal: 100;
+  --wdth-wide: 125;
+
+  /* — Espacements (base 4px) — */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section: clamp(5rem, 2rem + 9vw, 11rem);
+
+  /* — Grille — */
+  --cols: 12;
+  --gutter: clamp(1rem, 0.5rem + 1.4vw, 2rem);
+  --margin: clamp(1.25rem, 0.4rem + 3.6vw, 4.5rem);
+  --max: 1680px;
+  --measure: 38rem;          /* longueur de ligne confortable */
+
+  /* — Mouvement — */
+  --ease-out: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --ease-mech: cubic-bezier(0.7, 0, 0.18, 1);
+  --dur-fast: 160ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+
+  /* — Divers — */
+  --radius: 2px;             /* quasi droit : volontairement anti « cartes arrondies » */
+  --nav-h: 4.25rem;
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-egg: 70;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
