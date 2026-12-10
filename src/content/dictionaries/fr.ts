@@ -148,7 +148,7 @@ const fr = {
   nextline: {
     label: "Entrepreneuriat",
     title: "NextLine, l'agence que j'ai cofondée.",
-    body: "NextLine crée des sites web pour les PME, les indépendants et les commerces de Suisse romande. Une offre lisible à CHF 100.– par mois, ou des projets sur mesure. Je la dirige avec Maxime Dutruel : nous avons tout construit à deux, de l'offre au site.",
+    body: "NextLine crée des sites web pour les PME, les indépendants et les commerces de Suisse romande. Une offre lisible à CHF 100.– par mois, ou des projets sur mesure. Je la dirige avec Maxim Dutruel : nous avons tout construit à deux, de l'offre au site.",
     role: "Cofondateur & directeur de la stratégie digitale",
     cta: "Visiter nextline.ch",
     caseCta: "Lire l'étude de cas",
@@ -190,11 +190,14 @@ const fr = {
   },
   casePage: {
     contents: "Sommaire",
-    liveTitle: "Le site nextline.ch, en direct",
+    liveTitle: "Le site nextline.ch",
     liveBadge: "En direct",
+    liveBadgeStatic: "Aperçu",
     liveLoad: "Explorer le site en direct",
+    liveScroll: "Toucher pour faire défiler",
     liveOpen: "Ouvrir",
     liveHint: "Le vrai site, pas une capture : faites défiler à l'intérieur de la fenêtre.",
+    liveHintStatic: "Aperçu de la page d'accueil de nextline.ch : faites défiler à l'intérieur de la fenêtre.",
     videoPlay: "Lecture",
     videoPause: "Pause",
     videoBadge: "Vidéo",
@@ -209,7 +212,7 @@ const fr = {
         title: "Pas une ligne droite, mais une direction.",
         body: [
           "J'ai obtenu un Bachelor Designer UX/UI à la FIM CCI de Saint-Lô (Campus 2), major de ma promotion. J'y ai appris à partir des besoins des gens plutôt que de l'esthétique, à structurer avant de dessiner, et à défendre une décision de design.",
-          "J'ai ensuite travaillé près de deux ans comme webdesigner et consultant SEO pour Com'Si, en télétravail. J'ai contribué à plus de trente sites : création, refontes, maquettes, optimisation on-page et off-page, rapports de performance.",
+          "J'ai fait mon stage de diplôme chez Com'Si, qui m'a ensuite embauché : près de deux ans comme webdesigner et consultant SEO, en télétravail. J'ai contribué à plus de trente sites : création, refontes, maquettes, optimisation on-page et off-page, rapports de performance.",
         ],
       },
       {
@@ -224,7 +227,7 @@ const fr = {
         label: "NextLine",
         title: "Passer de designer à entrepreneur.",
         body: [
-          "Avec Maxime Dutruel, rencontré à 42, j'ai cofondé NextLine, une agence web en région lausannoise. Nous avons tout construit à deux : l'offre, l'identité, le site, le référencement.",
+          "Avec Maxim Dutruel, rencontré à 42, j'ai cofondé NextLine, une agence web en région lausannoise. Nous avons tout construit à deux : l'offre, l'identité, le site, le référencement.",
           "Mon rôle de directeur de la stratégie digitale m'oblige à penser au-delà de l'écran : à quel prix, pour qui, et comment un client nous trouve.",
         ],
       },
@@ -309,8 +312,10 @@ const fr = {
     timeline: {
       label: "Chronologie",
       title: "2020 → aujourd'hui",
-      note: "Chaque ligne mène au détail plus bas. Trié par date de début, évidemment.",
+      note: "Cliquez sur une barre : ce que j'y ai appris s'affiche. Trié par date de début, évidemment.",
       now: "Auj.",
+      learned: "Ce que j'y ai appris",
+      detail: "Tout le détail plus bas",
       kinds: { experience: "Expérience pro", education: "Formation", other: "Autres" },
       ongoing: "En cours",
     },

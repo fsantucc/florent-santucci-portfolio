@@ -83,7 +83,7 @@ export function AboutView({ locale, cvAvailable }: { locale: Locale; cvAvailable
             <div className="about__ctas">
               {cvAvailable ? (
                 <a href={site.cvFile} className="btn" download>
-                  {t.common.downloadCv} <span aria-hidden="true">↓</span>
+                  {t.common.downloadCv} <span className="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
                 </a>
               ) : (
                 <Link href={href(locale, "cv")} className="btn">
@@ -91,7 +91,8 @@ export function AboutView({ locale, cvAvailable }: { locale: Locale; cvAvailable
                 </Link>
               )}
               <a href={site.nextline} className="btn btn--ghost" target="_blank" rel="noopener">
-                NextLine.ch ↗<span className="sr-only"> ({t.common.external})</span>
+                nextline.ch <span className="btn__arrow btn__arrow--out" aria-hidden="true">↗</span>
+                <span className="sr-only"> ({t.common.external})</span>
               </a>
             </div>
           </div>

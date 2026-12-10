@@ -72,7 +72,7 @@ Tout le contenu est séparé de la présentation, dans `src/content/` :
 | `projects/index.ts`                  | ordre d'affichage des projets                             |
 | `skills.ts`                          | compétences et projets qui les prouvent                   |
 | `experiments.ts`                     | entrées du Playground (ajouter un objet = ajouter une entrée) |
-| `cv.ts`                              | formation, expériences, langues, outils, certifications ; `updated` = date « Mis à jour » de la page CV ; `span` = dates de la chronologie (`"AAAA-MM"`, `null` = en cours) |
+| `cv.ts`                              | formation, expériences, langues, outils, certifications ; `updated` = date « Mis à jour » de la page CV ; `span` = dates de la chronologie (`"AAAA-MM"`, `null` = en cours) ; `learned` = « Ce que j'y ai appris », affiché au clic sur la barre de la chronologie |
 | `legal.ts`                           | mentions légales, confidentialité (nLPD), accessibilité   |
 
 ### Disponibilité (à remplir en priorité)
@@ -120,26 +120,37 @@ Déposer le fichier sous **`public/cv/florent-santucci-cv.pdf`**. Le bouton
 `public/portrait.jpg` (recadré 4:5, étalonné). Pour le changer : remplacer le fichier et
 mettre à jour `portrait.width/height` dans `src/content/site.ts`.
 
-### NextLine en direct (iframe)
+### NextLine : le vrai site, défilable, dans le portfolio
 
-L'étude de cas NextLine affiche le vrai site nextline.ch, défilable (`liveUrl` dans
-`src/content/projects/nextline/meta.ts`). **nextline.ch doit autoriser cet affichage.**
-Dans le `next.config.ts` du site NextLine :
+L'accueil (bande NextLine) et l'étude de cas affichent **le vrai nextline.ch** dans une
+fenêtre de navigateur qu'on fait défiler (iframe, chargée à l'approche de la fenêtre ;
+sur téléphone, au toucher).
+
+**Condition : nextline.ch doit accepter d'être affiché sur florentsantucci.ch.** Le
+portfolio le vérifie tout seul (`src/lib/embeddable.ts`, en-têtes relus au build puis au
+plus toutes les heures). Tant que nextline.ch l'interdit, la fenêtre montre un aperçu
+défilable de sa page d'accueil (`NextLinePage`, `src/styles/nextline.css`), qui sert aussi
+de vignette sur l'accueil et la page Projets.
+
+En décembre 2026, nextline.ch envoie `X-Frame-Options: SAMEORIGIN` : il refuse tout
+affichage hors de nextline.ch. **À changer dans le projet NextLine** (`next.config.ts`,
+tableau des en-têtes de sécurité) :
 
 ```ts
-async headers() {
-  return [{
-    source: "/:path*",
-    headers: [{
-      key: "Content-Security-Policy",
-      value: "frame-ancestors 'self' https://florentsantucci.ch https://www.florentsantucci.ch http://localhost:3000",
-    }],
-  }];
-}
+// À retirer :
+{ key: "X-Frame-Options", value: "SAMEORIGIN" },
+// À mettre à la place :
+{
+  key: "Content-Security-Policy",
+  value: "frame-ancestors 'self' https://florentsantucci.ch https://www.florentsantucci.ch",
+},
 ```
 
-…et retirer tout en-tête `X-Frame-Options: DENY` / `SAMEORIGIN` s'il existe. Sans ça, la fenêtre
-reste vide : supprimer `liveUrl` fait revenir la reconstitution statique.
+(Si une `Content-Security-Policy` existe déjà, y ajouter seulement la directive
+`frame-ancestors`.) Une fois nextline.ch redéployé, le vrai site apparaît dans le
+portfolio dans l'heure, sans rien toucher ici (ou tout de suite après un redéploiement).
+La protection contre le « clickjacking » reste entière : seuls nextline.ch et ce
+portfolio peuvent l'afficher.
 
 ### Ajouter un projet
 
@@ -171,7 +182,7 @@ src/
     ui/       PageHead, SectionHead, StatusTag, FitText, CopyEmail, ExperimentThumb
   content/    tout le contenu (voir plus haut)
   lib/        i18n, routes (table des URLs), router, seo (metadata, JSON-LD), contact, highlight
-  styles/     tokens.css · base.css · layout.css · home.css · work.css · case.css · visuals.css · pages.css
+  styles/     tokens.css · base.css · layout.css · home.css · work.css · case.css · visuals.css · nextline.css · pages.css · cv.css · playground.css
 tools/pyra/   l'outil Python réel présenté dans l'étude de cas Pyra
 scripts/preview/  harnais de prévisualisation hors-ligne (voir plus bas)
 ```

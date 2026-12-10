@@ -197,6 +197,60 @@
   color: var(--muted);
 }
 
+/* --- Compteur : les chiffres roulent jusqu'à leur valeur ------------------ */
+/* Chaque colonne : un chiffre fantôme (largeur, ligne de base) et, par-dessus,
+   une bande 0→9→0→9 qui glisse. Hauteur d'une case : la ligne (0.78em) + 0.4em
+   d'écart, pour qu'aucun chiffre voisin ne dépasse dans la fenêtre. */
+
+.odo__col {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(-0.08em -0.06em);
+}
+
+.odo__ghost {
+  visibility: hidden;
+}
+
+.odo__strip {
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translateY(calc((10 + var(--d)) * -1.18em));
+}
+
+.odo__strip > span {
+  display: block;
+  height: 1.18em;
+}
+
+[data-motion] .odo__strip {
+  transition: transform calc(1.6s + var(--k) * 0.35s) cubic-bezier(0.2, 0.75, 0.12, 1);
+  transition-delay: calc(var(--i, 0) * 120ms + 180ms);
+}
+
+[data-motion] [data-reveal]:not(.is-in) .odo__strip {
+  transform: translateY(0);
+  animation: odo-settle 0s linear 2.5s forwards;
+}
+
+@keyframes odo-settle {
+  to {
+    transform: translateY(calc((10 + var(--d)) * -1.18em));
+  }
+}
+
+/* Le « + », le « er » arrivent quand les chiffres se posent */
+[data-motion] .cvp-stat__suffix {
+  transition: opacity 0.5s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 120ms + 1.35s);
+}
+
+[data-motion] .cvp-stat:not(.is-in) .cvp-stat__suffix {
+  opacity: 0;
+  transform: translateY(0.3em);
+  animation: reveal-fallback 0s linear 2.5s forwards;
+}
+
 /* --- Bandeau des certifications ------------------------------------------ */
 
 .certband {
@@ -416,7 +470,8 @@
 }
 
 .cvtl__axis,
-.cvtl__row {
+.cvtl__hit,
+.cvtl__panel-body {
   display: grid;
   grid-template-columns: var(--tl-label) minmax(0, 1fr);
   column-gap: var(--gutter);
@@ -472,17 +527,98 @@
 
 .cvtl__row {
   position: relative;
+}
+
+/* Toute la ligne est un bouton : libellé + barre */
+.cvtl__hit {
+  position: relative;
+  width: 100%;
   min-height: 3.9rem;
   align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cvtl__hit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .cvtl__label {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
   padding: 0.55rem 0;
   min-width: 0;
+}
+
+.cvtl__label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+/* « + » qui devient « × » quand la ligne est ouverte */
+.cvtl__plus {
+  position: relative;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition:
+    background-color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+.cvtl__plus::before,
+.cvtl__plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.55rem;
+  height: 1.5px;
+  margin: -0.75px 0 0 -0.275rem;
+  background: var(--ink);
+  transition:
+    background-color var(--dur-fast),
+    transform 0.45s var(--ease-out);
+}
+
+.cvtl__plus::after {
+  transform: rotate(90deg);
+}
+
+.cvtl__hit:hover .cvtl__plus,
+.cvtl__hit:focus-visible .cvtl__plus {
+  border-color: var(--accent);
+}
+
+.cvtl__row[data-open="true"] .cvtl__plus {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.cvtl__row[data-open="true"] .cvtl__plus::before,
+.cvtl__row[data-open="true"] .cvtl__plus::after {
+  background: var(--paper);
+}
+
+.cvtl__row[data-open="true"] .cvtl__plus::before {
+  transform: rotate(45deg);
+}
+
+.cvtl__row[data-open="true"] .cvtl__plus::after {
+  transform: rotate(135deg);
 }
 
 .cvtl__role {
@@ -522,8 +658,9 @@
   animation: cvtl-fade 0s linear 2.5s forwards;
 }
 
-.cvtl__label:hover .cvtl__role,
-.cvtl__label:focus-visible .cvtl__role {
+.cvtl__hit:hover .cvtl__role,
+.cvtl__hit:focus-visible .cvtl__role,
+.cvtl__row[data-open="true"] .cvtl__role {
   color: var(--accent-ink);
 }
 
@@ -546,8 +683,9 @@
   transform-origin: left center;
   transition:
     transform 1.1s var(--ease-mech),
-    filter var(--dur-fast);
-  transition-delay: calc(var(--i, 0) * 90ms + 120ms), 0ms;
+    filter var(--dur-fast),
+    opacity 0.45s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + 120ms), 0ms, 0ms;
 }
 
 .cvtl__row--experience .cvtl__bar {
@@ -562,8 +700,157 @@
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
-.cvtl__row:hover .cvtl__bar {
+.cvtl__hit:hover .cvtl__bar {
   filter: brightness(1.06) saturate(1.08);
+}
+
+/* Une ligne ouverte : les autres barres s'effacent */
+.cvtl__rows[data-has-open="true"] > .cvtl__row:not([data-open="true"]) .cvtl__bar {
+  opacity: 0.28;
+}
+
+.cvtl__rows[data-has-open="true"] > .cvtl__row:not([data-open="true"]) .cvtl__hit:hover .cvtl__bar {
+  opacity: 0.7;
+}
+
+/* --- Panneau « ce que j'y ai appris » ------------------------------------ */
+/* Ouverture fluide : la rangée de grille passe de 0fr à 1fr (hauteur réelle). */
+
+.cvtl__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-out);
+}
+
+.cvtl__row[data-open="true"] > .cvtl__panel {
+  grid-template-rows: 1fr;
+}
+
+.cvtl__panel-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cvtl__panel-body {
+  position: relative;
+  z-index: 1;
+  margin: 0.2rem 0 0.9rem;
+  padding: var(--s-6) 0 var(--s-6);
+  background: var(--paper-2);
+  border-top: 1px solid var(--ink);
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+
+.cvtl__row[data-open="true"] .cvtl__panel-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+
+.cvtl__panel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-left: var(--s-5);
+}
+
+.cvtl__panel-meta .label {
+  margin-bottom: var(--s-3);
+}
+
+.cvtl__panel-period {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 1rem + 1vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 112;
+  text-transform: uppercase;
+}
+
+.cvtl__panel-org {
+  font-size: var(--t-micro);
+  color: var(--muted);
+}
+
+.cvtl__panel-main {
+  position: relative;
+  padding-right: var(--s-5);
+}
+
+/* La tranche de la frise : même début, même longueur que la barre cliquée */
+.cvtl__slice {
+  position: absolute;
+  top: calc(-1 * var(--s-6) - 1px);
+  left: var(--bar-left);
+  width: var(--bar-width);
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.8s var(--ease-mech) 0.15s;
+}
+
+.cvtl__row:not([data-open="true"]) .cvtl__slice {
+  transform: scaleX(0);
+  transition-delay: 0s;
+}
+
+.cvtl__panel-title {
+  margin: 0 0 var(--s-5);
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 0.9rem + 1.1vw, 1.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-variation-settings: "wdth" 108;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.cvtl__learned {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cvtl__learned li {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.cvtl__row[data-open="true"] .cvtl__learned li {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.5s, 0.7s;
+  transition-delay: calc(0.22s + var(--j, 0) * 70ms);
+}
+
+.cvtl__learned-n {
+  font-size: var(--t-micro);
+  color: var(--accent-ink);
+}
+
+.cvtl__panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: var(--s-5) 0 0;
 }
 
 /* La suite, en pointillés, après « aujourd'hui » */
@@ -977,14 +1264,15 @@
     background: color-mix(in srgb, var(--line) 70%, transparent);
   }
   .cvtl__axis,
-  .cvtl__row {
+  .cvtl__hit,
+  .cvtl__panel-body {
     grid-template-columns: minmax(0, 1fr);
     column-gap: 0;
   }
   .cvtl__axis-spacer {
     display: none;
   }
-  .cvtl__row {
+  .cvtl__hit {
     min-height: 0;
     padding: 0.35rem 0 0.9rem;
   }
@@ -992,6 +1280,24 @@
     position: relative;
     z-index: 1;
     padding: 0.4rem 0 0.5rem;
+  }
+  .cvtl__panel-body {
+    row-gap: var(--s-5);
+    padding: var(--s-5) var(--s-4);
+  }
+  .cvtl__panel-meta,
+  .cvtl__panel-main {
+    padding-inline: 0;
+  }
+  /* La tranche se cale sur le haut du panneau, toute largeur = largeur de la frise */
+  .cvtl__panel-main {
+    position: static;
+  }
+  .cvtl__slice {
+    top: -2px;
+  }
+  .cvtl__learned {
+    grid-template-columns: minmax(0, 1fr);
   }
   .cvtl__role,
   .cvtl__org {
@@ -1251,6 +1557,25 @@
     transform: none !important;
   }
 
+  /* Pas de marge sous le dernier bloc : elle ajouterait une page blanche */
+  .cvp .cvp-detail {
+    padding-bottom: 0 !important;
+  }
+
+  /* Imprimé : le chiffre fixe, sans la bande de défilement */
+  .cvp .odo__strip {
+    display: none !important;
+  }
+
+  .cvp .odo__ghost {
+    visibility: visible;
+  }
+
+  .cvp .cvp-stat__suffix {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .cvp .cvtl__when {
     opacity: 1 !important;
   }
@@ -1364,8 +1689,13 @@
     font-size: 20pt;
   }
 
-  .cvtl__row {
+  .cvtl__hit {
     min-height: 9mm;
+  }
+
+  .cvtl__panel,
+  .cvtl__plus {
+    display: none !important;
   }
 
   .cvp .xm__title {

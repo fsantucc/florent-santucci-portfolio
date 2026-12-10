@@ -42,15 +42,17 @@ export interface RenderContext {
   cvAvailable: boolean;
   /** Badges de certification trouvés dans public/certifications/ (slug → chemin). */
   certLogos?: Record<string, string>;
+  /** Le site en direct (liveUrl) accepte d'être affiché ici dans une iframe (voir lib/embeddable). */
+  liveEmbed?: boolean;
 }
 
 export function renderResolved(resolved: Resolved, locale: Locale, ctx: RenderContext): React.ReactElement {
   if (resolved.kind === "case") {
-    return <CaseStudyView project={getProject(resolved.slug)!} locale={locale} />;
+    return <CaseStudyView project={getProject(resolved.slug)!} locale={locale} liveEmbed={ctx.liveEmbed ?? false} />;
   }
   switch (resolved.key) {
     case "home":
-      return <HomeView locale={locale} cvAvailable={ctx.cvAvailable} />;
+      return <HomeView locale={locale} cvAvailable={ctx.cvAvailable} liveEmbed={ctx.liveEmbed ?? false} />;
     case "work":
       return <WorkView locale={locale} />;
     case "about":

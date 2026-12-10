@@ -30,7 +30,14 @@ export default async function LocaleLayout({
   // Une langue inconnue (ex. /xyz) est rendue en français ; la page appelle notFound().
   const locale = toLocale((await params).locale);
   return (
-    <html lang={locale === "fr" ? "fr-CH" : "en"} className={fontVariables} suppressHydrationWarning>
+    // data-scroll-behavior : le défilement fluide (base.css) sert aux ancres de la page ;
+    // Next.js le coupe pendant un changement de page, qui s'ouvre donc toujours en haut.
+    <html
+      lang={locale === "fr" ? "fr-CH" : "en"}
+      className={fontVariables}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlagScript }} />
       </head>

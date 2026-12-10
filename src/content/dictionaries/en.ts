@@ -145,7 +145,7 @@ const en: Dictionary = {
   nextline: {
     label: "Entrepreneurship",
     title: "NextLine, the agency I co-founded.",
-    body: "NextLine builds websites for small businesses, freelancers and shops in French-speaking Switzerland. A clear offer at CHF 100 per month, or fully custom projects. I run it with Maxime Dutruel: we built everything together, from the offer to the website.",
+    body: "NextLine builds websites for small businesses, freelancers and shops in French-speaking Switzerland. A clear offer at CHF 100 per month, or fully custom projects. I run it with Maxim Dutruel: we built everything together, from the offer to the website.",
     role: "Co-founder & Head of Digital Strategy",
     cta: "Visit nextline.ch",
     caseCta: "Read the case study",
@@ -187,11 +187,14 @@ const en: Dictionary = {
   },
   casePage: {
     contents: "Contents",
-    liveTitle: "The nextline.ch website, live",
+    liveTitle: "The nextline.ch website",
     liveBadge: "Live",
+    liveBadgeStatic: "Preview",
     liveLoad: "Explore the live site",
+    liveScroll: "Tap to scroll",
     liveOpen: "Open",
     liveHint: "The real site, not a screenshot: scroll inside the window (in French).",
+    liveHintStatic: "Preview of the nextline.ch home page (in French): scroll inside the window.",
     videoPlay: "Play",
     videoPause: "Pause",
     videoBadge: "Video",
@@ -206,7 +209,7 @@ const en: Dictionary = {
         title: "Not a straight line, but a direction.",
         body: [
           "I earned a Bachelor in UX/UI Design at FIM CCI in Saint-Lô (Campus 2), graduating top of my class. It taught me to start from people's needs rather than aesthetics, to structure before drawing, and to defend a design decision.",
-          "I then spent almost two years as a web designer and SEO consultant for Com'Si, working remotely. I contributed to more than thirty websites: new builds, redesigns, mock-ups, on-page and off-page optimisation, performance reports.",
+          "I did my degree internship at Com'Si, which then hired me: almost two years as a web designer and SEO consultant, working remotely. I contributed to more than thirty websites: new builds, redesigns, mock-ups, on-page and off-page optimisation, performance reports.",
         ],
       },
       {
@@ -221,7 +224,7 @@ const en: Dictionary = {
         label: "NextLine",
         title: "From designer to entrepreneur.",
         body: [
-          "With Maxime Dutruel, whom I met at 42, I co-founded NextLine, a web agency in the Lausanne area. We built everything together: the offer, the identity, the website, the SEO.",
+          "With Maxim Dutruel, whom I met at 42, I co-founded NextLine, a web agency in the Lausanne area. We built everything together: the offer, the identity, the website, the SEO.",
           "As Head of Digital Strategy I have to think beyond the screen: at what price, for whom, and how a client finds us.",
         ],
       },
@@ -306,8 +309,10 @@ const en: Dictionary = {
     timeline: {
       label: "Timeline",
       title: "2020 → today",
-      note: "Each line leads to the details below. Sorted by start date, of course.",
+      note: "Click a bar to see what I learned there. Sorted by start date, of course.",
       now: "Today",
+      learned: "What I learned there",
+      detail: "Full details below",
       kinds: { experience: "Work", education: "Education", other: "Other" },
       ongoing: "Ongoing",
     },

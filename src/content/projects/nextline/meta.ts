@@ -9,14 +9,16 @@ export const meta: ProjectMeta = {
   variant: "nextline",
   cover: "nextline-site",
   externalUrl: "https://nextline.ch",
-  liveUrl: "https://nextline.ch",
-  // Identité NextLine (fond #121218 relevé sur nextline.ch) — distincte du portfolio
+  // Le vrai site, dans une fenêtre défilable. Tant que nextline.ch refuse d'être affiché
+  // ailleurs (en-tête X-Frame-Options), la fenêtre montre l'aperçu (README, « NextLine »).
+  liveUrl: "https://www.nextline.ch/",
+  // Identité NextLine (déc. 2026, relevée sur nextline.ch) — distincte du portfolio
   theme: {
-    bg: "#121218",
-    ink: "#f4f4f7",
-    muted: "#a3a3b5",
-    accent: "#a78bfa",
-    line: "#2a2a36",
-    surface: "#191922",
+    bg: "#f7f7f4",
+    ink: "#0d0d12",
+    muted: "#5e5e6b",
+    accent: "#6b46ff",
+    line: "#e2e1dc",
+    surface: "#ece9fb",
   },
 };

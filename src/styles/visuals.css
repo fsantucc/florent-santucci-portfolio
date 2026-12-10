@@ -115,239 +115,7 @@
   padding: 1.6em 1.8em 2em;
 }
 
-/* --- NextLine ------------------------------------------------------------ */
-
-.nl {
-  background: #121218;
-  color: #f4f4f7;
-  padding: 1.6em 2.4em 2.6em;
-  font-family: "Inter", var(--ff-sans);
-}
-
-.nl__nav {
-  display: flex;
-  align-items: center;
-  gap: 2em;
-  font-size: 0.8em;
-  color: #a3a3b5;
-}
-
-.nl__logo {
-  font-weight: 700;
-  font-size: 1.35em;
-  color: #fff;
-  letter-spacing: -0.02em;
-}
-
-.nl__logo b {
-  color: #a78bfa;
-}
-
-.nl__links {
-  display: flex;
-  gap: 1.6em;
-  margin-left: auto;
-}
-
-.nl__cta-sm {
-  padding: 0.5em 1em;
-  border-radius: 0.5em;
-  background: #7546f5;
-  color: #fff;
-}
-
-.nl__hero {
-  padding: 3.6em 0 2.2em;
-  max-width: 40em;
-}
-
-.nl__badge {
-  display: inline-block;
-  padding: 0.35em 0.9em;
-  border: 1px solid #2a2a36;
-  border-radius: 2em;
-  font-size: 0.75em;
-  color: #a78bfa;
-}
-
-.nl__title {
-  margin-top: 0.7em;
-  font-size: 3em;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-
-.nl__sub {
-  margin-top: 0.9em;
-  color: #a3a3b5;
-  font-size: 1.05em;
-  max-width: 30em;
-}
-
-.nl__buttons {
-  display: flex;
-  gap: 0.8em;
-  margin-top: 1.6em;
-  font-size: 0.85em;
-}
-
-.nl__btn {
-  padding: 0.85em 1.4em;
-  border-radius: 0.6em;
-  border: 1px solid #34343f;
-}
-
-.nl__btn--primary {
-  background: #7546f5;
-  border-color: #7546f5;
-}
-
-.nl__code {
-  display: inline-block;
-  padding: 0.9em 1.2em;
-  border-radius: 0.6em;
-  background: #191922;
-  border: 1px solid #2a2a36;
-  font-family: var(--ff-mono);
-  font-size: 0.85em;
-}
-
-.nl__tag {
-  color: #a78bfa;
-}
-
-.nl__attr {
-  color: #e9e3ff;
-}
-
-.nl__services {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.8em;
-  margin-top: 2em;
-}
-
-.nl__service {
-  display: flex;
-  flex-direction: column;
-  gap: 1em;
-  padding: 1.1em;
-  border-radius: 0.7em;
-  background: #191922;
-  border: 1px solid #2a2a36;
-  font-size: 0.85em;
-  font-weight: 600;
-}
-
-.nl__service i {
-  width: 1.8em;
-  height: 1.8em;
-  border-radius: 0.5em;
-  background: linear-gradient(135deg, #7546f5, #a78bfa);
-}
-
-.nl-offer {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 1.2em;
-  font-family: "Inter", var(--ff-sans);
-}
-
-.nl-offer__card {
-  padding: 2em;
-  border-radius: 0.9em;
-  background: #191922;
-  border: 1px solid #2a2a36;
-  color: #f4f4f7;
-}
-
-.nl-offer__card--main {
-  border-color: #7546f5;
-  box-shadow: 0 0 0 1px #7546f5, 0 2em 4em -2em rgba(117, 70, 245, 0.45);
-}
-
-.nl-offer__kicker {
-  font-size: 0.8em;
-  color: #a78bfa;
-}
-
-.nl-offer__price {
-  margin: 0.4em 0 0.8em;
-  font-size: 2.6em;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.nl-offer__price small {
-  font-size: 0.4em;
-  font-weight: 500;
-  color: #a3a3b5;
-  margin-left: 0.4em;
-}
-
-.nl-offer ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.6em;
-  font-size: 0.95em;
-  color: #c9c9d6;
-}
-
-.nl-offer li::before {
-  content: "✓";
-  color: #a78bfa;
-  margin-right: 0.6em;
-}
-
-.nl-stack {
-  padding: 2em;
-  border-radius: 0.9em;
-  background: #121218;
-  color: #f4f4f7;
-  font-family: "Inter", var(--ff-sans);
-}
-
-.nl-stack__tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6em;
-}
-
-.nl-stack__tools span {
-  padding: 0.55em 1em;
-  border-radius: 2em;
-  border: 1px solid #2a2a36;
-  background: #191922;
-  font-family: var(--ff-mono);
-  font-size: 0.85em;
-}
-
-.nl-stack__commit {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 1.6em;
-  border-top: 1px solid #2a2a36;
-}
-
-.nl-stack__commit div {
-  padding: 1.2em 0 0;
-  display: grid;
-  gap: 0.3em;
-}
-
-.nl-stack__commit span {
-  font-family: var(--ff-mono);
-  font-size: 0.75em;
-  color: #a78bfa;
-}
-
-.nl-stack__commit b {
-  font-size: 1.4em;
-  letter-spacing: -0.02em;
-}
+/* --- NextLine : voir nextline.css ----------------------------------------- */
 
 /* --- Aurora -------------------------------------------------------------- */
 
@@ -643,7 +411,7 @@
   border-radius: 0.5em;
   padding: 1.8em 2.2em 2.6em;
   box-shadow: 0 2em 4em -2em rgba(16, 20, 15, 0.25), 0 0 0 1px #d3dacf;
-  font-family: "Inter", var(--ff-sans);
+  font-family: var(--ff-sans);
 }
 
 .lf-serp__search {
@@ -828,7 +596,7 @@
   border-radius: 0.6em;
   overflow: hidden;
   box-shadow: 0 2.4em 5em -2em rgba(14, 17, 22, 0.3), 0 0 0 1px #d2d6de;
-  font-family: "Inter", var(--ff-sans);
+  font-family: var(--ff-sans);
   font-size: 0.9em;
 }
 
@@ -1172,7 +940,7 @@
   background: #fff;
   color: #0e1116;
   box-shadow: 0 0 0 1px #d2d6de;
-  font-family: "Inter", var(--ff-sans);
+  font-family: var(--ff-sans);
 }
 
 .nxs__col {

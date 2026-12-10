@@ -41,7 +41,7 @@ export function Footer({ locale, t }: FooterProps) {
               </li>
               <li>
                 <a href={site.nextline} target="_blank" rel="noopener">
-                  NextLine.ch <span className="sr-only">({t.common.external})</span>↗
+                  nextline.ch ↗<span className="sr-only"> ({t.common.external})</span>
                 </a>
               </li>
               {site.social.linkedin && (

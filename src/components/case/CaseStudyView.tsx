@@ -7,13 +7,22 @@ import { getNeighbours, projects } from "@/content/projects";
 import type { Project } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
-import { NextLineSite } from "@/components/visuals/NextLine";
+import { NextLinePage } from "@/components/visuals/NextLine";
 import { CaseBlock } from "./Blocks";
 import { CaseToc } from "./CaseToc";
 import { CaseVideo } from "./CaseVideo";
 import { LiveSite } from "./LiveSite";
 
-export function CaseStudyView({ project, locale }: { project: Project; locale: Locale }) {
+export function CaseStudyView({
+  project,
+  locale,
+  liveEmbed = false,
+}: {
+  project: Project;
+  locale: Locale;
+  /** Le site accepte l'iframe (vérifié côté serveur) : sinon, l'aperçu défilable. */
+  liveEmbed?: boolean;
+}) {
   const t = getDictionary(locale);
   const c = project.content[locale];
   const { previous, next } = getNeighbours(project.slug);
@@ -87,13 +96,17 @@ export function CaseStudyView({ project, locale }: { project: Project; locale: L
             ) : project.liveUrl ? (
               <LiveSite
                 url={project.liveUrl}
-                poster={<NextLineSite />}
+                poster={<NextLinePage />}
+                embed={liveEmbed}
                 labels={{
                   title: t.casePage.liveTitle,
                   badge: t.casePage.liveBadge,
+                  badgeStatic: t.casePage.liveBadgeStatic,
                   load: t.casePage.liveLoad,
+                  scroll: t.casePage.liveScroll,
                   open: t.casePage.liveOpen,
                   hint: t.casePage.liveHint,
+                  hintStatic: t.casePage.liveHintStatic,
                   external: t.common.external,
                 }}
               />

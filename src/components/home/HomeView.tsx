@@ -6,7 +6,7 @@ import { ExperimentThumb } from "@/components/ui/ExperimentThumb";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { LiveSite } from "@/components/case/LiveSite";
-import { NextLineSite } from "@/components/visuals/NextLine";
+import { NextLinePage } from "@/components/visuals/NextLine";
 import { ProjectVisual } from "@/components/visuals/ProjectVisual";
 import { getDictionary } from "@/content/dictionaries";
 import { experiments } from "@/content/experiments";
@@ -18,12 +18,22 @@ import { href } from "@/lib/routes";
 import { ExpertiseIndex } from "./ExpertiseIndex";
 import { SortField } from "./SortField";
 
-export function HomeView({ locale, cvAvailable = false }: { locale: Locale; cvAvailable?: boolean }) {
+export function HomeView({
+  locale,
+  cvAvailable = false,
+  liveEmbed = false,
+}: {
+  locale: Locale;
+  cvAvailable?: boolean;
+  /** nextline.ch accepte l'iframe (vérifié côté serveur) : sinon, l'aperçu défilable. */
+  liveEmbed?: boolean;
+}) {
   const t = getDictionary(locale);
   // Accueil : 3 projets en grand (deux réels, un produit), les autres en lignes compactes
   const featuredSlugs = ["nextline", "pycraft", "nexus"];
   const featured = featuredSlugs.flatMap((slug) => projects.filter((p) => p.slug === slug));
   const others = projects.filter((p) => !featuredSlugs.includes(p.slug));
+  const nextlineLive = projects.find((p) => p.slug === "nextline")?.liveUrl ?? site.nextline;
   const labels = {
     shuffle: t.hero.shuffle,
     sorting: t.hero.sorting,
@@ -61,7 +71,7 @@ export function HomeView({ locale, cvAvailable = false }: { locale: Locale; cvAv
                   {t.hero.ctaWork} <span className="btn__arrow" aria-hidden="true">→</span>
                 </Link>
                 <Link href={href(locale, "contact")} className="btn btn--ghost">
-                  {t.hero.ctaContact}
+                  {t.hero.ctaContact} <span className="btn__arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -208,26 +218,29 @@ export function HomeView({ locale, cvAvailable = false }: { locale: Locale; cvAv
             <p className="nextline-band__role mono">{t.nextline.role}</p>
             <div className="nextline-band__ctas">
               <a href={site.nextline} className="btn" target="_blank" rel="noopener">
-                {t.nextline.cta} <span aria-hidden="true">↗</span>
+                {t.nextline.cta} <span className="btn__arrow btn__arrow--out" aria-hidden="true">↗</span>
                 <span className="sr-only"> ({t.common.external})</span>
               </a>
               <Link href={href(locale, "work", "nextline")} className="btn btn--ghost">
-                {t.nextline.caseCta}
+                {t.nextline.caseCta} <span className="btn__arrow" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
           <div className="nextline-band__visual" data-reveal>
             <LiveSite
-              url={site.nextline}
-              poster={<NextLineSite />}
+              url={nextlineLive}
+              poster={<NextLinePage />}
               compact
-              autoLoad={false}
+              embed={liveEmbed}
               labels={{
                 title: t.casePage.liveTitle,
                 badge: t.casePage.liveBadge,
+                badgeStatic: t.casePage.liveBadgeStatic,
                 load: t.casePage.liveLoad,
+                scroll: t.casePage.liveScroll,
                 open: t.casePage.liveOpen,
                 hint: t.casePage.liveHint,
+                hintStatic: t.casePage.liveHintStatic,
                 external: t.common.external,
               }}
             />

@@ -8,7 +8,7 @@
 export function PrintButton({ label, className = "btn" }: { label: string; className?: string }) {
   return (
     <button type="button" className={className} onClick={() => window.print()}>
-      {label} <span aria-hidden="true">↓</span>
+      {label} <span className="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
     </button>
   );
 }

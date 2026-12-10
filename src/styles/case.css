@@ -650,11 +650,11 @@
    PERSONNALITÉS
    ========================================================================== */
 
-/* NextLine — sombre, technique ; reprend sa typo sans empattement */
+/* NextLine — clair, précis ; reprend sa typo sans empattement et son violet */
 .cs--nextline .cs__title,
 .cs--nextline .cb__title,
 .cs--nextline .cs__nav-title {
-  font-family: "Inter", var(--ff-sans);
+  font-family: var(--ff-sans);
   text-transform: none;
   letter-spacing: -0.05em;
   font-variation-settings: normal;
@@ -665,18 +665,20 @@
 }
 
 .cs--nextline .cs__headline {
-  font-family: "Inter", var(--ff-sans);
+  font-family: var(--ff-sans);
   font-style: normal;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
+/* Le « / » des intertitres de nextline.ch */
 .cs--nextline .cb__label::before {
-  content: "// ";
+  content: "/ ";
+  color: var(--cs-accent);
 }
 
 .cs--nextline .cb__statement {
-  font-family: "Inter", var(--ff-sans);
+  font-family: var(--ff-sans);
   font-style: normal;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -851,7 +853,9 @@
   }
 }
 
-/* --- Site en direct (NextLine) ------------------------------------------- */
+/* --- Site NextLine dans une fenêtre défilable ---------------------------- */
+/* Sans iframe : la reconstitution (styles/nextline.css) défile dans la fenêtre.
+   Avec iframe (liveEmbed) : la reconstitution sert d'affiche jusqu'au chargement. */
 
 .cs__cover--live {
   padding: clamp(0.75rem, 3vw, 3rem);
@@ -868,12 +872,13 @@
   gap: var(--s-4);
   height: 2.75rem;
   padding: 0 var(--s-4);
-  background: #23232b;
-  border-radius: 8px 8px 0 0;
+  background: #e9e8e3;
+  border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 -1px 0 #d6d4ce;
   font-family: var(--ff-mono);
   font-size: var(--t-micro);
   letter-spacing: var(--tracking-mono);
-  color: #a3a3b5;
+  color: #5e5e6b;
 }
 
 .live__dots {
@@ -885,7 +890,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #4a4a57;
+  background: #c9c7c0;
 }
 
 .live__url {
@@ -895,6 +900,7 @@
   align-items: center;
   gap: var(--s-3);
   min-width: 0;
+  color: #0d0d12;
 }
 
 .live__badge {
@@ -902,7 +908,7 @@
   align-items: center;
   gap: 0.4em;
   text-transform: uppercase;
-  color: #6f6f80;
+  color: #8a8a95;
 }
 
 .live__badge::before {
@@ -913,42 +919,54 @@
   background: currentColor;
 }
 
+/* Aperçu (reconstitution) : pastille violette NextLine */
+.live__badge:not([data-on]) {
+  color: #6b46ff;
+}
+
 .live__badge[data-on="true"] {
-  color: #7ee2a8;
+  color: #17924f;
 }
 
 .live__open {
   text-transform: uppercase;
-  color: #f4f4f7;
+  color: #0d0d12;
   white-space: nowrap;
 }
 
 .live__open:hover {
-  color: var(--cs-accent, #a78bfa);
+  color: #6b46ff;
 }
 
 .live__viewport {
   position: relative;
   height: clamp(30rem, 78vh, 54rem);
   overflow: hidden;
-  background: #121218;
-  border-radius: 0 0 8px 8px;
-  box-shadow: 0 2.4rem 5rem -2rem rgba(0, 0, 0, 0.6), 0 0 0 1px #2a2a36;
+  background: #f7f7f4;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2.4rem 5rem -2rem rgba(13, 13, 18, 0.45), 0 0 0 1px rgba(13, 13, 18, 0.1);
 }
 
-.live__poster {
+/* La page reconstituée défile à l'intérieur de la fenêtre */
+.live .live__poster {
   position: absolute;
   inset: 0;
+  max-width: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b9b7b0 transparent;
   transition: opacity var(--dur-slow) var(--ease-out);
 }
 
-.live__poster .frame-browser__bar {
-  display: none;
+.live .live__poster:focus-visible {
+  outline: 2px solid #6b46ff;
+  outline-offset: -2px;
 }
 
-.live__poster .frame-browser {
-  box-shadow: none;
-  border-radius: 0;
+/* Tactile, avant le premier toucher : la page reste figée (pas de piège à défilement) */
+.live .live__poster[data-locked="true"] {
+  overflow-y: hidden;
 }
 
 .live__poster[data-hidden="true"] {
@@ -962,7 +980,7 @@
   width: 100%;
   height: 100%;
   border: 0;
-  background: #121218;
+  background: #f7f7f4;
   opacity: 0;
   transition: opacity var(--dur-slow) var(--ease-out);
 }
@@ -977,7 +995,7 @@
   bottom: var(--s-6);
   transform: translateX(-50%);
   z-index: 2;
-  --btn-bg: #7546f5;
+  --btn-bg: #6b46ff;
   --btn-fg: #fff;
   white-space: nowrap;
 }

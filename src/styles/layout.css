@@ -131,6 +131,15 @@
   transform: translateX(0.25rem);
 }
 
+/* ↗ lien externe, ↓ téléchargement / impression : la flèche suit son sens */
+.btn:hover .btn__arrow--out {
+  transform: translate(0.18rem, -0.18rem);
+}
+
+.btn:hover .btn__arrow--down {
+  transform: translateY(0.2rem);
+}
+
 /* --------------------------------------------------------------------------
    Navigation
    -------------------------------------------------------------------------- */
@@ -159,7 +168,7 @@
 }
 
 /* Études de cas sur fond sombre : navigation claire */
-:root:has(.cs--nextline, .cs--pycraft, .cs--aurora, .cs--pyra) .nav {
+:root:has(.cs--pycraft, .cs--aurora, .cs--pyra) .nav {
   --nav-fg: #efede8;
   --nav-bg: #111110;
   --nav-muted: #a19d94;

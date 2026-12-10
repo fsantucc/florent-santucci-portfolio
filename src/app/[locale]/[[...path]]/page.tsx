@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getProject } from "@/content/projects";
 import { findCertLogos } from "@/lib/cert-logos";
 import { isCvAvailable } from "@/lib/cv-file";
+import { isEmbeddable } from "@/lib/embeddable";
 import { isLocale } from "@/lib/i18n";
 import { allPaths, renderResolved, resolve } from "@/lib/router";
 import { buildMetadata, personJsonLd, projectJsonLd } from "@/lib/seo";
@@ -33,6 +35,16 @@ export default async function Page({ params }: { params: Params }) {
         ? personJsonLd(locale)
         : null;
 
+  // Le vrai site (nextline.ch) s'affiche dans une iframe seulement s'il l'autorise
+  // (en-têtes relus au plus toutes les heures) ; sinon, la fenêtre montre l'aperçu.
+  const liveUrl =
+    resolved.kind === "case"
+      ? getProject(resolved.slug)?.liveUrl
+      : resolved.key === "home"
+        ? getProject("nextline")?.liveUrl
+        : undefined;
+  const liveEmbed = liveUrl ? await isEmbeddable(liveUrl) : false;
+
   return (
     <>
       {jsonLd && (
@@ -41,7 +53,7 @@ export default async function Page({ params }: { params: Params }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       )}
-      {renderResolved(resolved, locale, { cvAvailable: isCvAvailable(), certLogos: findCertLogos() })}
+      {renderResolved(resolved, locale, { cvAvailable: isCvAvailable(), certLogos: findCertLogos(), liveEmbed })}
     </>
   );
 }

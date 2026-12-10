@@ -43,7 +43,10 @@ export interface ProjectMeta {
   variant: "nextline" | "pycraft" | "aurora" | "localflow" | "nexus" | "pyra";
   cover: VisualKey;
   externalUrl?: string;
-  /** Si présent : l'étude de cas affiche le vrai site, défilable, dans une fenêtre. */
+  /**
+   * Si présent : le vrai site s'affiche dans une fenêtre défilable (iframe), dès
+   * qu'il l'autorise — vérifié automatiquement, voir lib/embeddable.ts et le README.
+   */
   liveUrl?: string;
   /** Si présent : l'en-tête de l'étude de cas montre une vraie vidéo du projet (fichiers dans /public). */
   coverVideo?: { src: string; poster: string; width: number; height: number };

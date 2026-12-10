@@ -5,6 +5,7 @@ import { CvSkills } from "@/components/cv/CvSkills";
 import { CvTimeline } from "@/components/cv/CvTimeline";
 import { ContactBand } from "@/components/home/HomeView";
 import { CertBand } from "@/components/ui/CertBand";
+import { Odometer } from "@/components/ui/Odometer";
 import { ShrinkToFit } from "@/components/ui/FitText";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { cv } from "@/content/cv";
@@ -64,7 +65,7 @@ export function CvView({ locale, cvAvailable, certLogos = {} }: CvViewProps) {
               <div className="cvp-head__ctas">
                 {cvAvailable ? (
                   <a href={site.cvFile} className="btn" download>
-                    {t.common.downloadCv} <span aria-hidden="true">↓</span>
+                    {t.common.downloadCv} <span className="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
                   </a>
                 ) : (
                   <PrintButton label={c.print} />
@@ -152,7 +153,7 @@ export function CvView({ locale, cvAvailable, certLogos = {} }: CvViewProps) {
               <div key={stat.label} className="cvp-stat" data-reveal style={{ "--i": i } as React.CSSProperties}>
                 <dt className="cvp-stat__label mono">{stat.label}</dt>
                 <dd className="cvp-stat__value">
-                  {stat.value}
+                  <Odometer value={stat.value} />
                   {stat.suffix && <span className="cvp-stat__suffix">{stat.suffix}</span>}
                 </dd>
               </div>

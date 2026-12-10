@@ -41,7 +41,7 @@ export function ContactView({ locale }: { locale: Locale }) {
               )}
               <li>
                 <a href={site.nextline} target="_blank" rel="noopener" className="link">
-                  NextLine.ch ↗<span className="sr-only"> ({t.common.external})</span>
+                  nextline.ch ↗<span className="sr-only"> ({t.common.external})</span>
                 </a>
               </li>
             </ul>
