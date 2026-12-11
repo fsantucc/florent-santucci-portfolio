@@ -20,11 +20,9 @@ import { SortField } from "./SortField";
 
 export function HomeView({
   locale,
-  cvAvailable = false,
   liveEmbed = false,
 }: {
   locale: Locale;
-  cvAvailable?: boolean;
   /** nextline.ch accepte l'iframe (vérifié côté serveur) : sinon, l'aperçu défilable. */
   liveEmbed?: boolean;
 }) {
@@ -234,18 +232,16 @@ export function HomeView({
         </div>
       </section>
 
-      <ContactBand locale={locale} cvAvailable={cvAvailable} />
+      <ContactBand locale={locale} />
     </>
   );
 }
 
 export function ContactBand({
   locale,
-  cvAvailable = false,
   hideCvPath = false,
 }: {
   locale: Locale;
-  cvAvailable?: boolean;
   /** Sur la page CV elle-même, le raccourci « Recruteur → Voir le CV » est inutile. */
   hideCvPath?: boolean;
 }) {
@@ -276,15 +272,9 @@ export function ContactBand({
             {!hideCvPath && (
               <li>
                 <span className="mono muted">{t.contact.forRecruiters}</span>
-                {cvAvailable ? (
-                  <a href={site.cvFile} className="link" download>
-                    {t.common.downloadCv} ↓
-                  </a>
-                ) : (
-                  <Link href={href(locale, "cv")} className="link">
-                    {t.contact.seeCv} →
-                  </Link>
-                )}
+                <Link href={href(locale, "cv")} className="link">
+                  {t.contact.seeCv} →
+                </Link>
               </li>
             )}
             <li>

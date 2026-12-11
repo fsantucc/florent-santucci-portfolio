@@ -28,7 +28,11 @@ export const site = {
   },
   nextline: "https://nextline.ch",
   /** Portrait (public/), recadré 4:5. */
-  portrait: { src: "/portrait.jpg", width: 1087, height: 1358 },
-  /** Fichier placé dans /public/cv/. Le bouton de téléchargement n'apparaît que s'il existe. */
-  cvFile: "/cv/florent-santucci-cv.pdf",
+  portrait: { src: "/portrait.jpg", width: 1087, height: 1447 },
+  /**
+   * CV complet en PDF, une version par langue, dans /public/cv/.
+   * Les boutons de téléchargement n'apparaissent que si le fichier existe.
+   * Pour le régénérer : README, « CV complet (PDF) ».
+   */
+  cvFile: { fr: "/cv/florent-santucci-cv.pdf", en: "/cv/florent-santucci-resume.pdf" },
 } as const;

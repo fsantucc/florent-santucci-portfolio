@@ -1,33 +1,58 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CvEntries, CvSectionHead } from "@/components/cv/CvEntries";
-import { CvSkills } from "@/components/cv/CvSkills";
-import { CvTimeline } from "@/components/cv/CvTimeline";
+import { CvDocument } from "@/components/cv/CvDocument";
 import { ContactBand } from "@/components/home/HomeView";
 import { CertBand } from "@/components/ui/CertBand";
-import { Odometer } from "@/components/ui/Odometer";
 import { ShrinkToFit } from "@/components/ui/FitText";
+import { Odometer } from "@/components/ui/Odometer";
 import { PrintButton } from "@/components/ui/PrintButton";
-import { cv } from "@/content/cv";
+import { SectionHead } from "@/components/ui/SectionHead";
+import { cv, type CvEntry } from "@/content/cv";
 import { getDictionary } from "@/content/dictionaries";
+import { getProject } from "@/content/projects";
 import { site } from "@/content/site";
-import type { Locale } from "@/lib/i18n";
+import { otherLocale, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 
 interface CvViewProps {
   locale: Locale;
+  /** Le CV complet (PDF) existe dans la langue de la page. */
   cvAvailable: boolean;
+  /** … et dans l'autre langue. */
+  cvOtherAvailable?: boolean;
   certLogos?: Record<string, string>;
 }
 
+const entries: CvEntry[] = [...cv.experience, ...cv.education, ...cv.other];
+
 /**
- * Page CV — la plus consultée du site.
- * Ordre : identité → chiffres clés → certifications → chronologie → détail → contact.
- * Elle s'imprime proprement (bouton « Imprimer / PDF », styles @media print dans cv.css).
+ * Page CV — synthétique : quatre pièces, sans dates (bachelor, Com'Si, NextLine,
+ * certifications Google). Le détail complet est dans le PDF à télécharger.
+ * À l'impression, la page laisse place au CV complet (CvDocument, deux pages A4) :
+ * c'est aussi ainsi que l'on régénère le PDF (voir README).
  */
-export function CvView({ locale, cvAvailable, certLogos = {} }: CvViewProps) {
+export function CvView({ locale, cvAvailable, cvOtherAvailable = false, certLogos = {} }: CvViewProps) {
   const t = getDictionary(locale);
   const c = t.cvPage;
+  const other = otherLocale(locale);
+
+  const pieces = cv.essentials.map((piece) => ({ ...piece, entry: entries.find((e) => e.id === piece.entry)! }));
+
+  const download = cvAvailable ? (
+    <a href={site.cvFile[locale]} className="btn" download>
+      {c.download} <span className="cvp-pdf">PDF</span>
+      <span className="btn__arrow btn__arrow--down" aria-hidden="true">
+        ↓
+      </span>
+    </a>
+  ) : (
+    <PrintButton label={c.print} />
+  );
+  const otherVersion = cvOtherAvailable && (
+    <a href={site.cvFile[other]} className="link cvp-other" hrefLang={other} lang={other} download>
+      {c.otherLanguage} (PDF) <span aria-hidden="true">↓</span>
+    </a>
+  );
 
   return (
     <div className="cvp">
@@ -40,11 +65,6 @@ export function CvView({ locale, cvAvailable, certLogos = {} }: CvViewProps) {
                 <span>{item}</span>
               </li>
             ))}
-            <li className="rise" style={{ "--i": 2 } as React.CSSProperties}>
-              <span>
-                {c.updated} — {cv.updated[locale]}
-              </span>
-            </li>
           </ul>
 
           <div className="grid cvp-head__top">
@@ -62,18 +82,14 @@ export function CvView({ locale, cvAvailable, certLogos = {} }: CvViewProps) {
                   </span>
                 ))}
               </p>
+              <p className="cvp-head__intro">{c.intro}</p>
               <div className="cvp-head__ctas">
-                {cvAvailable ? (
-                  <a href={site.cvFile} className="btn" download>
-                    {t.common.downloadCv} <span className="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
-                  </a>
-                ) : (
-                  <PrintButton label={c.print} />
-                )}
+                {download}
                 <Link href={href(locale, "contact")} className="btn btn--ghost">
                   {c.contactCta} <span className="btn__arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
+              {otherVersion && <p className="cvp-head__other">{otherVersion}</p>}
             </div>
           </div>
 
@@ -107,27 +123,11 @@ export function CvView({ locale, cvAvailable, certLogos = {} }: CvViewProps) {
               </div>
               <div className="cvp-id__cell">
                 <dt className="mono">{c.id.now}</dt>
-                <dd>
-                  {c.id.nowValue.map((line) => (
-                    <span key={line} className="cvp-id__line">
-                      {line}
-                    </span>
-                  ))}
-                </dd>
+                <dd>{c.id.nowValue}</dd>
               </div>
               <div className="cvp-id__cell">
                 <dt className="mono">{c.id.base}</dt>
                 <dd>{site.region[locale]}</dd>
-              </div>
-              <div className="cvp-id__cell">
-                <dt className="mono">{c.id.languages}</dt>
-                <dd>
-                  {cv.languages.map((l) => (
-                    <span key={l.code} className="cvp-id__line">
-                      {l.name[locale]} <span className="cvp-id__level mono">{l.level[locale]}</span>
-                    </span>
-                  ))}
-                </dd>
               </div>
               <div className="cvp-id__cell cvp-id__cell--contact">
                 <dt className="mono">{c.id.contact}</dt>
@@ -142,52 +142,121 @@ export function CvView({ locale, cvAvailable, certLogos = {} }: CvViewProps) {
         </div>
       </header>
 
-      {/* ── CHIFFRES CLÉS ─────────────────────────────────────── */}
-      <section className="cvp-stats" aria-labelledby="cvp-stats-label">
+      {/* ── L'ESSENTIEL : trois pièces, triées ─────────────────── */}
+      <section className="section cvk" aria-labelledby="cvk-title">
         <div className="container">
-          <h2 id="cvp-stats-label" className="label">
-            {c.statsLabel}
-          </h2>
-          <dl className="cvp-stats__list">
-            {c.stats.map((stat, i) => (
-              <div key={stat.label} className="cvp-stat" data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <dt className="cvp-stat__label mono">{stat.label}</dt>
-                <dd className="cvp-stat__value">
-                  <Odometer value={stat.value} />
-                  {stat.suffix && <span className="cvp-stat__suffix">{stat.suffix}</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <SectionHead id="cvk-title" label={c.essentials.label} title={c.essentials.title} />
+          <ol className="cvk__list" role="list">
+            {pieces.map((piece, i) => {
+              const { entry } = piece;
+              const links = (entry.links ?? []).flatMap((link) => {
+                if (link.to === "case") {
+                  const project = getProject(link.slug);
+                  return project
+                    ? [{ href: href(locale, "work", link.slug), label: `${t.common.readCase}`, external: false }]
+                    : [];
+                }
+                if (link.to === "page") return [{ href: href(locale, link.key), label: link.label[locale], external: false }];
+                return [{ href: link.url, label: link.label, external: true }];
+              });
+              return (
+                <li
+                  key={entry.id}
+                  className={`cvk__item${entry.current ? " cvk__item--now" : ""}`}
+                  data-reveal
+                  style={{ "--i": i, "--h": i + 1 } as React.CSSProperties}
+                >
+                  <div className="cvk__top">
+                    <span className="cvk__bar" aria-hidden="true" />
+                    <p className="cvk__figure">
+                      <span className="cvk__value">
+                        <Odometer value={piece.value} />
+                        {piece.suffix[locale] && <span className="cvk__suffix">{piece.suffix[locale]}</span>}
+                      </span>
+                      <span className="cvk__caption serif">{piece.caption[locale]}</span>
+                    </p>
+                  </div>
+                  <article className="cvk__card" aria-labelledby={`cvk-${entry.id}`}>
+                    <p className="cvk__kind mono">
+                      <span className="cvk__index">{String(i + 1).padStart(2, "0")}</span>
+                      {piece.kind[locale]}
+                    </p>
+                    <h3 id={`cvk-${entry.id}`} className="cvk__title">
+                      {entry.title[locale]}
+                    </h3>
+                    <p className="cvk__org mono">
+                      {entry.org}
+                      {entry.place && <span> · {entry.place[locale]}</span>}
+                    </p>
+                    <ul className="cvk__points" role="list">
+                      {piece.highlights.map((line) => (
+                        <li key={line[locale]}>{line[locale]}</li>
+                      ))}
+                    </ul>
+                    {links.length > 0 && (
+                      <p className="cvk__links">
+                        {links.map((link) =>
+                          link.external ? (
+                            <a key={link.href} href={link.href} className="cvk__link" target="_blank" rel="noopener">
+                              {link.label} <span aria-hidden="true">↗</span>
+                              <span className="sr-only"> ({t.common.external})</span>
+                            </a>
+                          ) : (
+                            <Link key={link.href} href={link.href} className="cvk__link">
+                              {link.label} <span aria-hidden="true">→</span>
+                            </Link>
+                          ),
+                        )}
+                      </p>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-      {/* ── CERTIFICATIONS ────────────────────────────────────── */}
-      <CertBand locale={locale} logos={certLogos} />
+      {/* ── 04 · CERTIFICATIONS GOOGLE ────────────────────────── */}
+      <CertBand locale={locale} logos={certLogos} index={c.certsIndex} />
 
-      {/* ── CHRONOLOGIE ───────────────────────────────────────── */}
-      <CvTimeline locale={locale} />
-
-      {/* ── DÉTAIL ────────────────────────────────────────────── */}
-      <section className="section cvp-detail">
-        <div className="container cvp-detail__inner">
-          <section className="cvs" aria-labelledby="cv-exp">
-            <CvSectionHead n={1} title={c.experienceShort} count={cv.experience.length} id="cv-exp" />
-            <CvEntries entries={cv.experience} locale={locale} />
-          </section>
-          <section className="cvs" aria-labelledby="cv-edu">
-            <CvSectionHead n={2} title={c.education} count={cv.education.length} id="cv-edu" />
-            <CvEntries entries={cv.education} locale={locale} />
-          </section>
-          <CvSkills locale={locale} n={3} />
-          <section className="cvs" aria-labelledby="cv-other">
-            <CvSectionHead n={4} title={c.otherExperience} count={cv.other.length} id="cv-other" />
-            <CvEntries entries={cv.other} locale={locale} compact />
-          </section>
+      {/* ── LE CV COMPLET ─────────────────────────────────────── */}
+      <section className="section cvdl" aria-labelledby="cvdl-title">
+        <div className="container grid cvdl__inner">
+          <div className="cvdl__text">
+            <p className="label">{c.full.label}</p>
+            <h2 id="cvdl-title" className="cvdl__title">
+              {c.full.title}
+            </h2>
+            <p className="cvdl__body">{c.full.body}</p>
+            <ul className="cvdl__contents mono" role="list">
+              {c.full.contents.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="cvdl__ctas">
+              {download}
+              {otherVersion}
+            </div>
+            {cvAvailable && <p className="cvdl__format mono">{c.full.format}</p>}
+          </div>
+          {cvAvailable && (
+            <a className="cvdl__preview" href={site.cvFile[locale]} download tabIndex={-1} aria-hidden="true">
+              <span className="cvdl__sheet cvdl__sheet--2">
+                <Image src={`/cv/apercu-${locale}-2.webp`} alt="" width={840} height={1188} sizes="(max-width: 960px) 60vw, 28rem" />
+              </span>
+              <span className="cvdl__sheet cvdl__sheet--1">
+                <Image src={`/cv/apercu-${locale}-1.webp`} alt="" width={840} height={1188} sizes="(max-width: 960px) 60vw, 28rem" />
+              </span>
+            </a>
+          )}
         </div>
       </section>
 
-      <ContactBand locale={locale} cvAvailable={cvAvailable} hideCvPath />
+      <ContactBand locale={locale} hideCvPath />
+
+      {/* CV complet : invisible à l'écran, il est ce qui s'imprime */}
+      <CvDocument locale={locale} />
     </div>
   );
 }

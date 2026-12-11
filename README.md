@@ -72,7 +72,7 @@ Tout le contenu est séparé de la présentation, dans `src/content/` :
 | `projects/index.ts`                  | ordre d'affichage des projets                             |
 | `skills.ts`                          | compétences et projets qui les prouvent                   |
 | `experiments.ts`                     | entrées du Playground (ajouter un objet = ajouter une entrée) |
-| `cv.ts`                              | formation, expériences, langues, outils, certifications ; `updated` = date « Mis à jour » de la page CV ; `span` = dates de la chronologie (`"AAAA-MM"`, `null` = en cours) ; `learned` = « Ce que j'y ai appris », affiché au clic sur la barre de la chronologie |
+| `cv.ts`                              | tout le CV : formation, expériences, langues (`rank` = niveau CECR 1–6, barres du PDF), outils, certifications ; `essentials` = les trois pièces de la page CV (chiffre, légende, trois ou quatre points, sans dates) ; `updated` = date « Mis à jour » du PDF |
 | `legal.ts`                           | mentions légales, confidentialité (nLPD), accessibilité   |
 
 ### Disponibilité (à remplir en priorité)
@@ -110,14 +110,32 @@ visiteur préfère réduire les animations, avec un bouton Pause / Lecture.
 PyCraft utilise sa bande-annonce, capturée dans le vrai jeu avec `scripts/video/` (mode
 d'emploi en tête de `record.cjs`). Viser 1600 × 900 et moins de 5 Mo.
 
-### Ajouter le CV PDF
+### Page CV et CV complet (PDF)
 
-Déposer le fichier sous **`public/cv/florent-santucci-cv.pdf`**. Le bouton
-« Télécharger le CV » apparaît automatiquement au build suivant (navigation, À propos, CV).
+La page CV est volontairement courte : trois pièces sans dates (Bachelor, Com'Si,
+NextLine, dans `essentials` de `cv.ts`), puis le bandeau des certifications Google.
+Tout le détail est dans le PDF à télécharger : **`public/cv/florent-santucci-cv.pdf`**
+(FR) et **`public/cv/florent-santucci-resume.pdf`** (EN). Le bouton « Télécharger le CV »
+n'apparaît que si le fichier existe (vérifié au build) ; sinon, « Imprimer le CV complet ».
+
+Le PDF n'est pas fait à la main : c'est l'impression de la page CV. À l'écran, la page
+montre l'essentiel ; à l'impression, elle laisse place au CV complet sur deux feuilles A4
+(`src/components/cv/CvDocument.tsx`, styles en fin de `cv.css`), construit depuis `cv.ts`,
+`skills.ts` et les projets. Après une modification du contenu :
+
+1. ouvrir `/fr/cv` (puis `/en/resume`) dans Chrome, `Ctrl/Cmd + P` ;
+2. destination « Enregistrer au format PDF », format A4, marges « Aucune »,
+   « Graphiques d'arrière-plan » coché ;
+3. remplacer les deux PDF dans `public/cv/` ;
+4. refaire les aperçus `public/cv/apercu-{fr,en}-{1,2}.webp` (840 × 1188, une image par
+   page), affichés en éventail dans le bandeau « CV complet ».
+
+Le document doit tenir en deux pages : si un ajout le fait déborder, raccourcir un texte
+plutôt que réduire la taille des caractères.
 
 ### Portrait
 
-`public/portrait.jpg` (recadré 4:5, étalonné). Pour le changer : remplacer le fichier et
+`public/portrait.jpg` (1087 × 1447, recadré en 4:5 par le CSS). Pour le changer : remplacer le fichier et
 mettre à jour `portrait.width/height` dans `src/content/site.ts`.
 
 ### NextLine : le vrai site, défilable, dans le portfolio

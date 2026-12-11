@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { motionFlagScript, SiteShell } from "@/components/layout/SiteShell";
 import { site } from "@/content/site";
-import { isCvAvailable } from "@/lib/cv-file";
 import { fontVariables } from "@/lib/fonts";
 import { locales, toLocale } from "@/lib/i18n";
 import "@/styles/index.css";
@@ -42,7 +41,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: motionFlagScript }} />
       </head>
       <body>
-        <SiteShell locale={locale} cvAvailable={isCvAvailable()}>
+        <SiteShell locale={locale}>
           {children}
         </SiteShell>
       </body>

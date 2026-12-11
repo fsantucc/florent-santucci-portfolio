@@ -82,7 +82,7 @@ export function AboutView({ locale, cvAvailable }: { locale: Locale; cvAvailable
 
             <div className="about__ctas">
               {cvAvailable ? (
-                <a href={site.cvFile} className="btn" download>
+                <a href={site.cvFile[locale]} className="btn" download>
                   {t.common.downloadCv} <span className="btn__arrow btn__arrow--down" aria-hidden="true">↓</span>
                 </a>
               ) : (
@@ -98,7 +98,7 @@ export function AboutView({ locale, cvAvailable }: { locale: Locale; cvAvailable
           </div>
         </div>
       </section>
-      <ContactBand locale={locale} cvAvailable={cvAvailable} />
+      <ContactBand locale={locale} />
     </>
   );
 }

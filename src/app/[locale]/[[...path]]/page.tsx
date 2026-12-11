@@ -4,7 +4,7 @@ import { getProject } from "@/content/projects";
 import { findCertLogos } from "@/lib/cert-logos";
 import { isCvAvailable } from "@/lib/cv-file";
 import { isEmbeddable } from "@/lib/embeddable";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, otherLocale } from "@/lib/i18n";
 import { allPaths, renderResolved, resolve } from "@/lib/router";
 import { buildMetadata, personJsonLd, projectJsonLd } from "@/lib/seo";
 
@@ -53,7 +53,12 @@ export default async function Page({ params }: { params: Params }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       )}
-      {renderResolved(resolved, locale, { cvAvailable: isCvAvailable(), certLogos: findCertLogos(), liveEmbed })}
+      {renderResolved(resolved, locale, {
+        cvAvailable: isCvAvailable(locale),
+        cvOtherAvailable: isCvAvailable(otherLocale(locale)),
+        certLogos: findCertLogos(),
+        liveEmbed,
+      })}
     </>
   );
 }

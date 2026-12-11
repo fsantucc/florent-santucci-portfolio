@@ -9,7 +9,16 @@ import type { Locale } from "@/lib/i18n";
  *   aux lecteurs d'écran et retirée de la tabulation).
  * - Pause au survol et au focus ; liste fixe si le visiteur réduit les animations.
  */
-export function CertBand({ locale, logos = {} }: { locale: Locale; logos?: Record<string, string> }) {
+export function CertBand({
+  locale,
+  logos = {},
+  index,
+}: {
+  locale: Locale;
+  logos?: Record<string, string>;
+  /** Numéro de la pièce sur la page CV (« 04 »), affiché devant le titre. */
+  index?: string;
+}) {
   const t = getDictionary(locale);
   const c = cv.certifications;
   const items = c.items.map((item) => ({ ...item, logo: logos[item.slug] ?? null }));
@@ -52,6 +61,7 @@ export function CertBand({ locale, logos = {} }: { locale: Locale; logos?: Recor
     <section className="certband night" aria-labelledby="certband-title">
       <div className="container certband__head">
         <h2 id="certband-title" className="label">
+          {index && <span className="certband__piece">{index}</span>}
           {t.cvPage.certsLabel}
         </h2>
         <a className="certband__verify mono" href={c.url} target="_blank" rel="noopener noreferrer">

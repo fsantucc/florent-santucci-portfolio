@@ -125,17 +125,46 @@ export function PlaygroundMosaic({ items, intro, mosaicLabel, tileCta }: Props) 
       window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY + travel(), behavior: "smooth" });
     };
 
+    // Dès que le visiteur interagit, on ne touche plus à sa position.
+    let touched = false;
+    const touch = () => {
+      touched = true;
+    };
+    const interactions = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+
+    /**
+     * Chaque arrivée sur la page repart du haut, mosaïque fermée : l'assemblage
+     * s'ouvre au défilement. Le défilement de navigation (Next.js, ancre d'un lien
+     * venu de la page Expertise, fragment du navigateur) peut arriver après le
+     * montage : on recale donc le haut tant que le visiteur n'a rien fait.
+     */
+    const arrive = () => {
+      if (!touched && root.hasAttribute("data-live")) {
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }
+      paint();
+    };
+
     setup();
+    arrive();
+    const settleFrame = requestAnimationFrame(arrive);
+    const settleTimer = window.setTimeout(arrive, 400);
+    window.addEventListener("load", arrive);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     wide.addEventListener("change", setup);
     root.addEventListener("focusin", onFocusIn);
+    interactions.forEach((name) => window.addEventListener(name, touch, { passive: true }));
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(settleFrame);
+      window.clearTimeout(settleTimer);
+      window.removeEventListener("load", arrive);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       wide.removeEventListener("change", setup);
       root.removeEventListener("focusin", onFocusIn);
+      interactions.forEach((name) => window.removeEventListener(name, touch));
     };
   }, []);
 

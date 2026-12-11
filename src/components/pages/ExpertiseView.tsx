@@ -8,7 +8,7 @@ import { buildExpertiseGroups } from "@/lib/expertise";
 import type { Locale } from "@/lib/i18n";
 
 /** Page Expertise : une matrice compétences × preuves, sans jauges ni pourcentages. */
-export function ExpertiseView({ locale, cvAvailable = false }: { locale: Locale; cvAvailable?: boolean }) {
+export function ExpertiseView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const groups = buildExpertiseGroups(locale);
   return (
@@ -65,7 +65,7 @@ export function ExpertiseView({ locale, cvAvailable = false }: { locale: Locale;
           })}
         </div>
       </section>
-      <ContactBand locale={locale} cvAvailable={cvAvailable} />
+      <ContactBand locale={locale} />
     </>
   );
 }

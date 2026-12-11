@@ -15,10 +15,9 @@ const menuKeys: NavKey[] = ["home", ...primary];
 interface NavProps {
   locale: Locale;
   t: Dictionary["nav"];
-  cvAvailable: boolean;
 }
 
-export function Nav({ locale, t, cvAvailable }: NavProps) {
+export function Nav({ locale, t }: NavProps) {
   const pathname = usePathname() ?? `/${locale}`;
   // Le menu est « ouvert pour une URL » : naviguer le ferme sans effet ni setState.
   const [openAt, setOpenAt] = useState<string | null>(null);
@@ -141,15 +140,9 @@ export function Nav({ locale, t, cvAvailable }: NavProps) {
                 {t.switchShort}
               </span>
             </Link>
-            {cvAvailable ? (
-              <a href={site.cvFile} className="nav__cv" download>
-                {t.cv}
-              </a>
-            ) : (
-              <Link href={cvHref} className="nav__cv">
-                {t.cv}
-              </Link>
-            )}
+            <Link href={cvHref} className="nav__cv">
+              {t.cv}
+            </Link>
             <button
               ref={toggleRef}
               type="button"
@@ -200,13 +193,7 @@ export function Nav({ locale, t, cvAvailable }: NavProps) {
         </ul>
         <div className="menu__footer">
           <a href={`mailto:${site.email}`}>{site.email}</a>
-          {cvAvailable ? (
-            <a href={site.cvFile} download>
-              {t.cv}
-            </a>
-          ) : (
-            <Link href={cvHref}>{t.cv}</Link>
-          )}
+          <Link href={cvHref}>{t.cv}</Link>
           <Link href={switchHref} hrefLang={target} lang={target} onClick={rememberLocale}>
             {t.switchLabel}
           </Link>

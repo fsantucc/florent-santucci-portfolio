@@ -6,19 +6,18 @@ import { Nav } from "./Nav";
 
 interface SiteShellProps {
   locale: Locale;
-  cvAvailable: boolean;
   children: React.ReactNode;
 }
 
 /** Structure commune à toutes les pages (utilisée par le layout et par le harnais de prévisualisation). */
-export function SiteShell({ locale, cvAvailable, children }: SiteShellProps) {
+export function SiteShell({ locale, children }: SiteShellProps) {
   const t = getDictionary(locale);
   return (
     <>
       <a href="#main" className="skip-link">
         {t.nav.skip}
       </a>
-      <Nav locale={locale} t={t.nav} cvAvailable={cvAvailable} />
+      <Nav locale={locale} t={t.nav} />
       <main id="main" tabIndex={-1}>
         {children}
       </main>
