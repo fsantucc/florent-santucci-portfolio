@@ -55,7 +55,7 @@ export function renderResolved(resolved: Resolved, locale: Locale, ctx: RenderCo
   }
   switch (resolved.key) {
     case "home":
-      return <HomeView locale={locale} liveEmbed={ctx.liveEmbed ?? false} />;
+      return <HomeView locale={locale} liveEmbed={ctx.liveEmbed ?? false} certLogos={ctx.certLogos ?? {}} />;
     case "work":
       return <WorkView locale={locale} liveEmbed={ctx.liveEmbed ?? false} />;
     case "about":

@@ -4,6 +4,7 @@ import { Availability } from "@/components/ui/Availability";
 import { FitText } from "@/components/ui/FitText";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { StatusTag } from "@/components/ui/StatusTag";
+import { CertBand } from "@/components/ui/CertBand";
 import { CaseVideo } from "@/components/case/CaseVideo";
 import { liveSiteLabels } from "@/components/case/live-labels";
 import { LiveSite } from "@/components/case/LiveSite";
@@ -21,10 +22,13 @@ import { SortField } from "./SortField";
 export function HomeView({
   locale,
   liveEmbed = false,
+  certLogos = {},
 }: {
   locale: Locale;
   /** nextline.ch accepte l'iframe (vérifié côté serveur) : sinon, l'aperçu défilable. */
   liveEmbed?: boolean;
+  /** Logos des certifications Google (bandeau défilant). */
+  certLogos?: Record<string, string>;
 }) {
   const t = getDictionary(locale);
   // Accueil : 3 projets en grand (deux réels, un produit), les autres en lignes compactes
@@ -231,6 +235,9 @@ export function HomeView({
           </p>
         </div>
       </section>
+
+      {/* ── CERTIFICATIONS : le bandeau défilant de la page CV ── */}
+      <CertBand locale={locale} logos={certLogos} />
 
       <ContactBand locale={locale} />
     </>
