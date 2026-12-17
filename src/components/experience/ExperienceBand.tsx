@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import type { ExperienceDialogProps } from "./ExperienceDialog";
 
 /**
- * Bandeau « Méthodes » de l'accueil : S·E·O, S·E·A et S·E·M, une ligne par méthode. Le mot
+ * Bandeau « Méthodes » de l'accueil : seo, sea et sem, une ligne par méthode. Le mot
  * tapé n'importe où sur la page (hors champ de saisie) ouvre sa méthode ; les trois mots
  * partagent « S-E », c'est la troisième lettre qui choisit. Le bouton de chaque ligne fait de
  * même sans clavier. La fenêtre et le contenu ne se chargent qu'à ce moment, une langue à la

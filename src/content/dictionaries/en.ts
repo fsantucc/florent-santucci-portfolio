@@ -114,7 +114,7 @@ const en: Dictionary = {
   methods: {
     label: "Methods",
     lines: ["SEO builds.", "SEA accelerates.", "SEM orchestrates."],
-    keyboard: "Type S·E·O, S·E·A or S·E·M anywhere on this page: the method opens, step by step.",
+    keyboard: "Type seo, sea or sem anywhere on this page: the method opens, step by step.",
     touch: "Tap a method to open it, step by step.",
     open: "Open",
     loading: "Opening…",

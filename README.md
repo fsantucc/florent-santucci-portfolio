@@ -198,7 +198,7 @@ dans `NextLine.tsx` et celle des légendes dans `projects/nextline/fr.ts` et `en
 
 Sur la carte de l'accueil, PyCraft montre de même sa vidéo (`coverVideo` du projet).
 
-### Expériences cachées « SEO », « SEA » et « SEM » (tapez S·E·O, S·E·A ou S·E·M)
+### Expériences cachées « SEO », « SEA » et « SEM » (tapez seo, sea ou sem)
 
 Sur l'accueil, juste après « Approche », le bandeau **Méthodes** montre trois claviers : taper
 **S-E-O**, **S-E-A** ou **S-E-M** n'importe où sur la page (hors champ de saisie) ouvre la
@@ -216,7 +216,7 @@ directement.
   atelier : opportunités SEO / SEA, page de résultats, échanges entre leviers, budget par
   scénario, promesse tenue ou rompue, données rapprochées du carnet de rendez-vous, système
   qui grandit sur deux ans. Finale : SEO + SEA = SEM, vers « Acquisition & croissance ».
-- **Passer de l'une à l'autre** : les touches S·E·O / S·E·A / S·E·M en haut de la fenêtre, ou
+- **Passer de l'une à l'autre** : les touches SEO / SEA / SEM en haut de la fenêtre, ou
   les liens « Découvrir la méthode … » de la synthèse ; la fenêtre reste ouverte.
 - **Contenu** : `src/content/experiences/seo.*.ts`, `sea.*.ts` et `sem.*.ts` (titres, textes,
   listes, phrases à retenir, données des visuels, synthèse) ; les textes du bandeau sont dans
@@ -271,7 +271,7 @@ src/
   components/
     layout/   Nav (menu mobile, sélecteur FR/EN, lien NextLine), Footer, SiteShell, MotionEffects
     home/     HomeView (+ bandeau Contact), SortField (élément signature), ExpertiseIndex
-    experience/ ExperienceBand (bandeau S·E·O / S·E·A / S·E·M), ExperienceDialog (fenêtre), SeoVisuals, SeaVisuals, SemVisuals, shared
+    experience/ ExperienceBand (bandeau seo / sea / sem), ExperienceDialog (fenêtre), SeoVisuals, SeaVisuals, SemVisuals, shared
     work/     WorkView, WorkIndex (filtre + aperçu)
     case/     CaseStudyView (+ « En 30 secondes »), Blocks, LiveSite (fenêtre nextline.ch), CaseVideo
     visuals/  maquettes codées des concepts (HTML/CSS/SVG, container queries), Shot et captures réelles (PyCraft, NextLine)

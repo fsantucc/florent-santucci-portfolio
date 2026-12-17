@@ -119,7 +119,7 @@ const fr = {
   methods: {
     label: "Méthodes",
     lines: ["Le SEO construit.", "Le SEA accélère.", "Le SEM orchestre."],
-    keyboard: "Tapez S·E·O, S·E·A ou S·E·M n'importe où sur cette page : la méthode s'ouvre, étape par étape.",
+    keyboard: "Tapez seo, sea ou sem n'importe où sur cette page : la méthode s'ouvre, étape par étape.",
     touch: "Touchez une méthode pour l'ouvrir, étape par étape.",
     open: "Ouvrir",
     loading: "Ouverture…",
