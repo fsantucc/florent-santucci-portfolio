@@ -1,0 +1,861 @@
+/* ==========================================================================
+   CV — bandeau des certifications Google, bloc « CV complet » (page À propos)
+   et CV imprimable (CvDocument, deux feuilles A4, d'où est tiré le PDF).
+   Même grammaire que le reste du site : papier, graphite, vermillon,
+   Archivo en capitales, Instrument Serif italique, métadonnées en mono.
+   ========================================================================== */
+
+/* --- Bandeau des certifications ------------------------------------------ */
+
+.certband {
+  --certband-speed: 38s;
+  padding: var(--s-6) 0 var(--s-7);
+  border-block: 1px solid var(--night-line);
+  overflow: hidden;
+}
+
+.certband__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.certband__head .label {
+  color: var(--paper);
+  font-weight: 400;
+}
+
+.certband__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+/* Pause / Lecture : le défilement dure plus de 5 secondes (WCAG 2.2.2) */
+.certband__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.certband__toggle:hover {
+  border-color: var(--accent);
+}
+
+.certband__toggle span {
+  font-size: 0.8em;
+  letter-spacing: -0.1em;
+}
+
+.certband__verify {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--night-line);
+  padding-bottom: 0.15em;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.certband__verify:hover {
+  color: var(--accent-ink);
+  border-color: currentColor;
+}
+
+/* Bords fondus : les éléments entrent et sortent en douceur */
+.certband__viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.certband__track {
+  display: flex;
+  width: max-content;
+  animation: certband-scroll var(--certband-speed) linear infinite;
+}
+
+.certband__viewport:hover .certband__track,
+.certband[data-paused="true"] .certband__track {
+  animation-play-state: paused;
+}
+
+@keyframes certband-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.certband__group {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.certband__cell {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Séparateur : petit carré vermillon, rappel du « tri » */
+.certband__cell::after {
+  content: "";
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: clamp(1.5rem, 1rem + 2vw, 3rem);
+  background: var(--accent);
+  flex: none;
+}
+
+.certband__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-3) var(--s-2);
+}
+
+.certband__logo {
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 3rem + 1.5vw, 4.5rem);
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid var(--night-line);
+  border-radius: 50%;
+  background: var(--night-2);
+  overflow: hidden;
+}
+
+.certband__logo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.certband__mono {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" var(--wdth-condensed);
+  color: var(--paper);
+}
+
+.certband__text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.certband__index {
+  color: var(--muted);
+  font-size: var(--t-micro);
+}
+
+.certband__name {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 112;
+  white-space: nowrap;
+}
+
+.certband__meta {
+  color: var(--accent-ink);
+}
+
+/* --- Le CV complet à télécharger ------------------------------------------ */
+
+.cvdl {
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.cvdl__inner {
+  align-items: center;
+  row-gap: var(--s-8);
+}
+
+.cvdl__text {
+  grid-column: 1 / span 6;
+}
+
+.cvdl__title {
+  margin: var(--s-4) 0 0;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: var(--t-h2);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.cvdl__body {
+  max-width: 44ch;
+  margin-top: var(--s-5);
+  line-height: 1.55;
+}
+
+.cvdl__contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cvdl__contents li {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.cvdl__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-6);
+}
+
+.cvdl__format {
+  margin-top: var(--s-3);
+  font-size: var(--t-micro);
+  color: var(--muted);
+}
+
+/* Deux feuilles A4 en éventail, qui s'écartent au survol */
+.cvdl__preview {
+  grid-column: 8 / -1;
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  justify-self: end;
+  aspect-ratio: 1 / 1.08;
+}
+
+.cvdl__sheet {
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(21, 21, 20, 0.08),
+    0 34px 60px -32px rgba(21, 21, 20, 0.55);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.cvdl__sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cvdl__sheet--2 {
+  top: 0;
+  right: 0;
+  transform: rotate(4deg);
+}
+
+.cvdl__sheet--1 {
+  bottom: 0;
+  left: 0;
+  transform: rotate(-3deg);
+}
+
+.cvdl__preview:hover .cvdl__sheet--1 {
+  transform: rotate(-5deg) translate(-3%, -2%);
+}
+
+.cvdl__preview:hover .cvdl__sheet--2 {
+  transform: rotate(7deg) translate(3%, -3%);
+}
+
+.cvp-other {
+  font-size: var(--t-small);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .cvdl__text,
+  .cvdl__preview {
+    grid-column: 1 / -1;
+  }
+  .cvdl__preview {
+    justify-self: center;
+    max-width: 26rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .certband {
+    --certband-speed: 28s;
+  }
+}
+
+/* --- Mouvement réduit ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .certband__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: var(--margin);
+  }
+  .certband__track {
+    animation: none;
+    width: auto;
+  }
+  .certband__group {
+    flex-wrap: wrap;
+    row-gap: var(--s-4);
+  }
+  .certband__group[aria-hidden="true"] {
+    display: none;
+  }
+  .certband__cell:last-child::after {
+    display: none;
+  }
+  .certband__toggle {
+    display: none;
+  }
+  .cvdl__sheet {
+    transition: none;
+  }
+}
+
+/* --- CV complet (impression / PDF) -------------------------------------- */
+/* Invisible à l'écran. À l'impression de la page /fr/cv-pdf (ou /en/cv-pdf), il est
+   seul : deux feuilles A4 composées en mm et pt. `npm run cv:pdf` en tire les PDF (README). */
+
+.cvd {
+  display: none;
+}
+
+@media print {
+  /* Page nommée : les marges nulles ne valent que pour le CV, pas pour les autres pages */
+  @page cvd {
+    size: A4;
+    margin: 0;
+  }
+
+  :root:has(.cvd) body {
+    background: #fff;
+  }
+
+  :root:has(.cvd) .nav,
+  :root:has(.cvd) .menu,
+  :root:has(.cvd) .footer,
+  :root:has(.cvd) .skip-link,
+  :root:has(.cvd) .egg,
+  .cvp > :not(.cvd) {
+    display: none !important;
+  }
+
+  :root:has(.cvd) main {
+    min-height: 0;
+  }
+
+  .cvd {
+    display: block;
+    color: #151514;
+    font-family: var(--ff-sans);
+    font-size: 8.6pt;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cvd a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cvd ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cvd p,
+  .cvd h3,
+  .cvd h4,
+  .cvd figure {
+    margin: 0;
+  }
+
+  .cvd-page {
+    page: cvd;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 210mm;
+    min-height: 296mm;
+    padding: 13mm 14mm 10mm;
+    background: #fff;
+    break-after: page;
+  }
+
+  .cvd-page:last-child {
+    break-after: auto;
+  }
+
+  /* En-tête */
+  .cvd-head__top,
+  .cvd-mini,
+  .cvd-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6mm;
+    font-family: var(--ff-mono);
+    font-size: 6.8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64625d;
+  }
+
+  .cvd-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 1.6mm;
+    height: 1.6mm;
+    margin-right: 2mm;
+    background: #e5421e;
+    vertical-align: 0.1mm;
+  }
+
+  .cvd-head__id {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8mm;
+    margin-top: 7mm;
+  }
+
+  .cvd-name {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.26em;
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 37pt;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    font-variation-settings: "wdth" 100;
+    text-transform: uppercase;
+  }
+
+  .cvd-role {
+    margin-top: 3.2mm;
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-size: 15pt;
+    line-height: 1.1;
+    color: #b0300f;
+  }
+
+  .cvd-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.4mm;
+    width: 31mm;
+    height: 20mm;
+    flex: none;
+  }
+
+  .cvd-bars i {
+    flex: 1;
+    background: linear-gradient(90deg, #8e8b84 0%, #c2bfb7 18%, #f8f7f3 40%, #fbfaf6 48%, #cfccc5 70%, #6f6d68 100%);
+  }
+
+  .cvd-bars i.is-hot {
+    background: linear-gradient(90deg, #8f250a 0%, #b9330f 18%, #ff7a57 40%, #ff9b80 48%, #e5421e 70%, #7a1f08 100%);
+  }
+
+  .cvd-contact {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 1.5mm 7mm;
+    margin-top: 6mm !important;
+    padding: 2.3mm 0 !important;
+    border-block: 0.6pt solid #151514;
+    font-family: var(--ff-mono);
+    font-size: 7.4pt;
+  }
+
+  /* Colonnes */
+  .cvd-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 50mm;
+    gap: 9mm;
+    margin-top: 6.5mm;
+  }
+
+  .cvd-block {
+    margin-bottom: 5.5mm;
+    break-inside: avoid;
+  }
+
+  .cvd-block__title {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    margin-bottom: 2.6mm !important;
+    padding-bottom: 1.5mm;
+    border-bottom: 0.6pt solid #151514;
+    font-family: var(--ff-mono);
+    font-weight: 400;
+    font-size: 7pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cvd-block__title::before {
+    content: "";
+    width: 1.6mm;
+    height: 1.6mm;
+    background: #e5421e;
+  }
+
+  .cvd-lead {
+    font-size: 9.6pt;
+    line-height: 1.5;
+  }
+
+  /* Entrées : titre, puis employeur à gauche et dates à droite (en mono) */
+  .cvd-entry {
+    padding: 2.4mm 0;
+    border-top: 0.4pt solid #d6d3cc;
+    break-inside: avoid;
+  }
+
+  .cvd-block__title + .cvd-entry {
+    border-top: 0;
+    padding-top: 0.4mm;
+  }
+
+  .cvd-entry__title {
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: 9.8pt;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-variation-settings: "wdth" 100;
+  }
+
+  .cvd-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4mm 4mm;
+    margin-top: 0.7mm !important;
+    font-family: var(--ff-mono);
+    font-size: 6.9pt;
+    color: #64625d;
+  }
+
+  .cvd-entry__period {
+    color: #151514;
+  }
+
+  .cvd-entry__points {
+    margin-top: 1.4mm !important;
+  }
+
+  .cvd-entry__points li {
+    position: relative;
+    padding-left: 3mm;
+  }
+
+  .cvd-entry__points li + li {
+    margin-top: 0.5mm;
+  }
+
+  .cvd-entry__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.55mm;
+    width: 1.1mm;
+    height: 1.1mm;
+    background: #e5421e;
+  }
+
+  /* Colonne de droite */
+  .cvd-photo {
+    position: relative;
+    aspect-ratio: 5 / 6;
+    margin-bottom: 6mm !important;
+    overflow: hidden;
+    background: #2b2a27;
+  }
+
+  .cvd-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cvd-certs li {
+    display: grid;
+    grid-template-columns: 8.5mm minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5mm;
+    padding: 1.4mm 0;
+  }
+
+  .cvd-certs li + li {
+    border-top: 0.4pt solid #d6d3cc;
+  }
+
+  .cvd-certs__mono {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 0.6pt solid #151514;
+    border-radius: 50%;
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: 6pt;
+    letter-spacing: -0.02em;
+  }
+
+  .cvd-certs b,
+  .cvd-langs b {
+    display: block;
+    font-size: 8.4pt;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .cvd-certs small,
+  .cvd-langs small {
+    display: block;
+    font-family: var(--ff-mono);
+    font-size: 6.4pt;
+    color: #64625d;
+  }
+
+  .cvd-langs li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 3mm;
+    padding: 1.5mm 0;
+  }
+
+  .cvd-langs li + li {
+    border-top: 0.4pt solid #d6d3cc;
+  }
+
+  /* Niveau CECR : six barres triées, pleines jusqu'au niveau */
+  .cvd-langs__scale {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.7mm;
+    height: 4.2mm;
+  }
+
+  .cvd-langs__scale i {
+    width: 1.5mm;
+    background: #d6d3cc;
+  }
+
+  .cvd-langs__scale i:nth-child(1) { height: 30%; }
+  .cvd-langs__scale i:nth-child(2) { height: 44%; }
+  .cvd-langs__scale i:nth-child(3) { height: 58%; }
+  .cvd-langs__scale i:nth-child(4) { height: 72%; }
+  .cvd-langs__scale i:nth-child(5) { height: 86%; }
+  .cvd-langs__scale i:nth-child(6) { height: 100%; }
+
+  .cvd-langs__scale i.is-on {
+    background: #151514;
+  }
+
+  .cvd-chips {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 1.3mm;
+  }
+
+  .cvd-chips li {
+    padding: 0.6mm 1.7mm;
+    border: 0.5pt solid #9e998f;
+    border-radius: 1mm;
+    font-family: var(--ff-mono);
+    font-size: 6.6pt;
+  }
+
+  /* Page 2 */
+  .cvd-mini {
+    padding-bottom: 2.2mm;
+    border-bottom: 0.6pt solid #151514;
+    margin-bottom: 7mm;
+    color: #151514;
+  }
+
+  .cvd-mini > span:first-child {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: 11pt;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .cvd-skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6mm;
+  }
+
+  .cvd-skills h4 {
+    margin-bottom: 1.6mm !important;
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: 9.6pt;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .cvd-skills li {
+    padding: 0.9mm 0;
+    border-top: 0.4pt solid #d6d3cc;
+    font-size: 8.2pt;
+  }
+
+  /* Autres expériences côte à côte, projets sur deux colonnes */
+  .cvd-duo,
+  .cvd-projects {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 9mm;
+  }
+
+  .cvd-duo > .cvd-entry {
+    border-top: 0;
+    padding-top: 0.4mm;
+  }
+
+  .cvd-project {
+    padding: 2.4mm 0;
+    border-top: 0.4pt solid #d6d3cc;
+    break-inside: avoid;
+  }
+
+  .cvd-project:nth-child(-n + 2) {
+    border-top: 0;
+    padding-top: 0.4mm;
+  }
+
+  .cvd-project__title {
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: 9.8pt;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .cvd-project__meta {
+    display: flex;
+    align-items: center;
+    gap: 1.4mm;
+    margin-top: 0.7mm !important;
+    font-family: var(--ff-mono);
+    font-size: 6.4pt;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #64625d;
+  }
+
+  .cvd-project__meta::before {
+    content: "";
+    flex: none;
+    width: 1.5mm;
+    height: 1.5mm;
+    border-radius: 50%;
+    border: 0.6pt solid #e5421e;
+  }
+
+  .cvd-project--real .cvd-project__meta::before {
+    background: #e5421e;
+  }
+
+  .cvd-project__summary {
+    margin-top: 1mm !important;
+    font-size: 8.2pt;
+    line-height: 1.42;
+    color: #3b3a37;
+  }
+
+  .cvd-closing {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8mm;
+    margin-top: auto;
+    padding-top: 4mm;
+    border-top: 0.6pt solid #151514;
+  }
+
+  .cvd-closing__text {
+    max-width: 82mm;
+    font-family: var(--ff-serif);
+    font-style: italic;
+    font-size: 13pt;
+    line-height: 1.15;
+  }
+
+  .cvd-closing__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1mm;
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: 11pt;
+    letter-spacing: -0.01em;
+  }
+
+  .cvd-foot {
+    margin-top: auto;
+    padding-top: 2.5mm;
+    border-top: 0.4pt solid #d6d3cc;
+  }
+
+  .cvd-closing + .cvd-foot {
+    margin-top: 5mm;
+  }
+
+  /* Pas de marge sous le dernier bloc d'une colonne */
+  .cvd-main > .cvd-block:last-child,
+  .cvd-aside > .cvd-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .cvd-page > .cvd-cols {
+    margin-bottom: 5mm;
+  }
+}
