@@ -6,7 +6,7 @@
  *
  * Usage : node scripts/preview/build.mjs   (nécessite esbuild, react, react-dom)
  */
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,13 +28,6 @@ const alias = {
   "@": join(root, "src"),
 };
 
-// Comme en production (lib/cv-file.ts) : le bouton « Télécharger » n'apparaît
-// que si le PDF est dans public/cv/ (chemins : site.cvFile dans content/site.ts).
-const cvFiles = {
-  fr: existsSync(join(root, "public/cv/florent-santucci-cv.pdf")),
-  en: existsSync(join(root, "public/cv/florent-santucci-resume.pdf")),
-};
-
 const common = {
   bundle: true,
   jsx: "automatic",
@@ -43,7 +36,6 @@ const common = {
   logLevel: "warning",
   define: {
     "process.env.NEXT_PUBLIC_SITE_URL": '"https://www.florentsantucci.ch"',
-    "process.env.PREVIEW_CV": JSON.stringify(JSON.stringify(cvFiles)),
   },
   logOverride: { "unsupported-directive": "silent" },
 };

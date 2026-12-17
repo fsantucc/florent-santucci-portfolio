@@ -30,14 +30,9 @@ export const site = {
   /** L'agence : site, et page de prise de rendez-vous (appel découverte gratuit). */
   nextline: "https://nextline.ch",
   nextlineCall: "https://www.nextline.ch/appel-decouverte",
-  /** Portrait (public/), recadré 4:5. */
-  portrait: { src: "/portrait.jpg", width: 1087, height: 1447 },
-  /** Le même portrait, réduit pour le CV imprimable (npm run cv:pdf). */
-  cvPortrait: { src: "/cv/portrait-cv.jpg", width: 480, height: 639 },
   /**
-   * CV complet en PDF, une version par langue, dans /public/cv/.
-   * Les boutons de téléchargement n'apparaissent que si le fichier existe.
-   * Pour le régénérer : `npm run cv:pdf` (README, « CV complet en PDF »).
+   * Portrait (public/), recadré 4:5 par le CSS. En changer le nom de fichier à chaque
+   * nouvelle photo : les navigateurs et le cache de Vercel ne gardent pas l'ancienne.
    */
-  cvFile: { fr: "/cv/florent-santucci-cv.pdf", en: "/cv/florent-santucci-resume.pdf" },
+  portrait: { src: "/florent-santucci.jpg", width: 1086, height: 1448 },
 } as const;

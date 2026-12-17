@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/content/dictionaries";
 import { legal } from "@/content/legal";
 import { getProject } from "@/content/projects";
+import { profile } from "@/content/profile";
 import { site } from "@/content/site";
 import { locales, type Locale } from "./i18n";
 import type { Resolved } from "./router";
@@ -26,22 +27,15 @@ function titleAndDescription(resolved: Resolved, locale: Locale): { title: strin
     case "expertise":
     case "playground":
     case "contact":
-    case "cvPdf":
       return t.seo[key];
     default:
       return { title: legal[key][locale].title, description: legal[key][locale].description };
   }
 }
 
-/**
- * Pages sans intérêt dans les résultats de recherche : les pages légales
- * (utiles aux visiteurs) et la page technique du CV imprimable.
- */
+/** Pages sans intérêt dans les résultats de recherche : les pages légales (utiles aux visiteurs). */
 export function isNoindexPage(resolved: Resolved): boolean {
-  return (
-    resolved.kind === "page" &&
-    (resolved.key === "legal" || resolved.key === "privacy" || resolved.key === "accessibility" || resolved.key === "cvPdf")
-  );
+  return resolved.kind === "page" && (resolved.key === "legal" || resolved.key === "privacy" || resolved.key === "accessibility");
 }
 
 export function buildMetadata(resolved: Resolved, locale: Locale): Metadata {
@@ -96,8 +90,17 @@ export function personJsonLd(locale: Locale) {
         jobTitle: t.meta.jobTitle,
         email: `mailto:${site.email}`,
         address: { "@type": "PostalAddress", addressRegion: "Vaud", addressCountry: "CH" },
-        alumniOf: [{ "@type": "EducationalOrganization", name: "FIM CCI — Saint-Lô Campus 2" }],
         knowsAbout: ["UX Design", "UI Design", "Web Design", "SEO", "Google Ads", "Google Analytics 4", "Python", "C", "Next.js"],
+        // Le bachelor (sans école ni dates) et les quatre certifications Google
+        hasCredential: [
+          { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: profile.degree.name },
+          ...profile.certifications.items.map((c) => ({
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certification",
+            name: `${c.name} Certification`,
+            recognizedBy: { "@type": "Organization", name: profile.certifications.issuer },
+          })),
+        ],
         knowsLanguage: ["fr", "en"],
         worksFor: { "@type": "Organization", name: "NextLine", url: site.nextline },
         // Profils de la même personne (LinkedIn, GitHub) : aident Google à relier les comptes.

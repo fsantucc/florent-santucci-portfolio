@@ -3,9 +3,8 @@ import { notFound } from "next/navigation";
 import { getProject } from "@/content/projects";
 import { findCertLogos } from "@/lib/cert-logos";
 import { isContactFormEnabled } from "@/lib/contact-config";
-import { isCvAvailable } from "@/lib/cv-file";
 import { isEmbeddable } from "@/lib/embeddable";
-import { isLocale, otherLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
 import { allPaths, renderResolved, resolve } from "@/lib/router";
 import { buildMetadata, notFoundMetadata, personJsonLd, projectJsonLd } from "@/lib/seo";
 
@@ -62,8 +61,6 @@ export default async function Page({ params }: { params: Params }) {
         />
       )}
       {renderResolved(resolved, locale, {
-        cvAvailable: isCvAvailable(locale),
-        cvOtherAvailable: isCvAvailable(otherLocale(locale)),
         certLogos: findCertLogos(),
         liveEmbed,
         contactFormEnabled: isContactFormEnabled(),

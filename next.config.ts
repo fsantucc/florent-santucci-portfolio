@@ -17,9 +17,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       { source: "/", destination: "/fr", permanent: false },
-      // L'ancienne page CV (décembre 2026) : le parcours est sur À propos, le CV complet en PDF.
+      // Le CV n'est plus en ligne (décembre 2026) : ses anciennes adresses mènent à À propos.
       { source: "/fr/cv", destination: "/fr/a-propos", permanent: true },
       { source: "/en/resume", destination: "/en/about", permanent: true },
+      { source: "/fr/cv-pdf", destination: "/fr/a-propos", permanent: true },
+      { source: "/en/cv-pdf", destination: "/en/about", permanent: true },
     ];
   },
   async headers() {

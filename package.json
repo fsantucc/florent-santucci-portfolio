@@ -14,7 +14,6 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run build",
     "typo:fr": "node scripts/typo/fr-nbsp.mjs",
-    "cv:pdf": "node scripts/cv/pdf.cjs",
     "nextline:capture": "node scripts/nextline/capture.cjs"
   },
   "dependencies": {

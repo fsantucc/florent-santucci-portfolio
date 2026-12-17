@@ -11,7 +11,7 @@ const en: Dictionary = {
     home: {
       title: "Florent Santucci — UX/UI Designer & Digital Strategist",
       description:
-        "UX/UI designer and digital strategist in French-speaking Switzerland, co-founder of the NextLine web agency: interfaces, websites, SEO. Work and background.",
+        "UX/UI designer and digital strategist in French-speaking Switzerland, co-founder of the NextLine web agency: interfaces, websites, SEO. Work and skills.",
     },
     work: {
       title: "UX/UI, web, SEO and Python projects",
@@ -21,7 +21,7 @@ const en: Dictionary = {
     about: {
       title: "About: UX/UI designer and NextLine",
       description:
-        "Bachelor in UX/UI Design, almost two years of web design and SEO, four Google certifications, École 42 Lausanne and co-founder of NextLine.",
+        "UX/UI designer with a bachelor's degree, digital strategy and SEO, four Google certifications. Co-founder of NextLine, studying at École 42 Lausanne.",
     },
     expertise: {
       title: "Expertise: UX/UI, web, SEO and code",
@@ -37,10 +37,6 @@ const en: Dictionary = {
       title: "Contact and website projects",
       description:
         "A website or SEO project? Go through NextLine, the agency I co-founded. For anything else, write to me: I answer personally.",
-    },
-    cvPdf: {
-      title: "Printable CV",
-      description: "Florent Santucci's full CV, laid out for A4 printing.",
     },
   },
   nav: {
@@ -72,8 +68,6 @@ const en: Dictionary = {
     verified: "Verified",
     year: "Year",
     status: "Status",
-    downloadCv: "Download CV (PDF)",
-    otherCv: "French version (PDF)",
     email: "Email",
     copy: "Copy",
     copied: "Copied",
@@ -117,6 +111,43 @@ const en: Dictionary = {
       { title: "Entrepreneurship", body: "Co-founder of NextLine: thinking offer, pricing and clients." },
     ],
   },
+  methods: {
+    label: "Methods",
+    lines: ["SEO builds.", "SEA accelerates.", "SEM orchestrates."],
+    keyboard: "Type S·E·O, S·E·A or S·E·M anywhere on this page: the method opens, step by step.",
+    touch: "Tap a method to open it, step by step.",
+    open: "Open",
+    loading: "Opening…",
+    items: [
+      {
+        id: "seo",
+        name: "SEO",
+        label: "SEO method",
+        title: "Build lasting organic visibility.",
+        line: "An SEO strategy doesn't start with keywords: it starts with analysis.",
+        meta: "10 steps · 3 min",
+        openLabel: "the SEO method",
+      },
+      {
+        id: "sea",
+        name: "SEA",
+        label: "SEA method",
+        title: "Accelerate acquisition through advertising.",
+        line: "How I turn an advertising budget into profitable acquisition.",
+        meta: "11 steps · 4 min",
+        openLabel: "the SEA method",
+      },
+      {
+        id: "sem",
+        name: "SEM",
+        label: "SEM method",
+        title: "Orchestrate both to drive growth.",
+        line: "SEO and SEA are two levers. How do you make them work together?",
+        meta: "10 steps · 4 min",
+        openLabel: "the SEM method",
+      },
+    ],
+  },
   selected: {
     label: "Selected work",
     title: "Six projects, six ways of solving a problem.",
@@ -139,9 +170,9 @@ const en: Dictionary = {
     title: ["A website,", "a project,", "an idea?"],
     body: "For a website or SEO, NextLine is the fastest way: Maxim and I reply within 24 business hours. For anything else, write to me directly.",
     ctaNextline: "Book a call with NextLine",
-    forRecruiters: "Recruiter",
+    forRecruiters: "Recruiter, partner",
     forClients: "Client",
-    seeBackground: "Background and CV",
+    seeSkills: "What I can do",
     seeNextline: "Visit nextline.ch",
   },
   footer: {
@@ -188,11 +219,11 @@ const en: Dictionary = {
     portraitAlt: "Portrait of Florent Santucci",
     sections: [
       {
-        label: "Background",
-        title: "Not a straight line, but a direction.",
+        label: "Craft",
+        title: "Start from needs, not from looks.",
         body: [
-          "I earned a Bachelor in UX/UI Design at FIM CCI in Saint-Lô (Campus 2), graduating top of my class. It taught me to start from people's needs rather than aesthetics, to structure before drawing, and to defend a design decision.",
-          "I did my degree internship at Com'Si, which then hired me: almost two years as a web designer and SEO consultant, working remotely. I contributed to more than thirty websites: new builds, redesigns, mock-ups, on-page and off-page optimisation, performance reports.",
+          "With a bachelor's degree in UX/UI design, I design interfaces and websites starting from people's needs rather than aesthetics: structure before drawing, then stand behind every design decision.",
+          "I worked for [Com'Si](https://agencecomsi.fr/), a web agency in Aix-en-Provence, on website creation and SEO. I build websites end to end — new builds, redesigns, mock-ups — and make sure people find them: on-page and off-page SEO, performance tracking.",
         ],
       },
       {
@@ -230,22 +261,15 @@ const en: Dictionary = {
       "Generative AI as a prototyping tool",
     ],
     languagesLabel: "Languages",
-    certsLabel: "Google certifications",
-    certsNote: "Earned in 2026 on Google Skillshop.",
-    cv: {
-      label: "Full CV",
-      title: "Every detail, on two pages.",
-      body: "The full dated history, every job, including outside the web, education, skills, tools, languages and a selection of projects.",
-      contents: ["Dated history", "Every job", "Education", "Skills", "Tools & languages", "Selected projects"],
-      format: "PDF · A4 · 2 pages",
-    },
+    certsLabel: "Degree and certifications",
+    certsNote: "Google certifications earned in 2026 on Skillshop.",
+    degree: "Degree",
   },
   expertisePage: {
     title: "Expertise",
     intro:
       "Four areas, no percentages or stars: a skill is proven by projects. Each line points to where it is demonstrated.",
-    contextLabel: "Where I practised it",
-    nothingYet: "Practised in training and agency work",
+    nothingYet: "Design and prototyping tool",
   },
   playgroundPage: {
     title: "Playground",
@@ -273,32 +297,11 @@ const en: Dictionary = {
     },
   },
   certs: {
-    label: "Google certifications",
+    label: "Degree and certifications",
+    degree: "Degree",
     link: "The Google Skillshop programme",
     pause: "Pause",
     play: "Play",
-  },
-  cvPrint: {
-    title: "Printable CV",
-    body: "This page produces the PDF CV. Print it (A4, no margins, background graphics on) or run npm run cv:pdf.",
-    download: "Download the PDF",
-  },
-  cvDoc: {
-    kicker: "Curriculum vitae",
-    profile: "Profile",
-    profileText:
-      "Trained as a UX/UI designer, I contributed to more than 30 websites (design, redesign, SEO) before co-founding NextLine, a web agency in the Lausanne area. I'm now learning to code at École 42.",
-    experience: "Professional experience",
-    otherExperience: "Other experience",
-    education: "Education",
-    projects: "Selected projects",
-    skills: "Skills",
-    tools: "Tools",
-    languages: "Languages",
-    certifications: "Google certifications",
-    updated: "Updated",
-    page: "Page",
-    footer: "Case studies, projects and code: it's all online.",
   },
   contactPage: {
     title: "Contact",

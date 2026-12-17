@@ -581,14 +581,8 @@
   margin-top: var(--s-6);
 }
 
-.page-head__actions {
-  grid-column: 7 / -1;
-  margin-top: var(--s-5);
-}
-
 @media (max-width: 860px) {
-  .page-head__intro,
-  .page-head__actions {
+  .page-head__intro {
     grid-column: 1 / -1;
   }
 }

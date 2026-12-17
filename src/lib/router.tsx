@@ -2,7 +2,6 @@ import { CaseStudyView } from "@/components/case/CaseStudyView";
 import { HomeView } from "@/components/home/HomeView";
 import { AboutView } from "@/components/pages/AboutView";
 import { ContactView } from "@/components/pages/ContactView";
-import { CvPrintView } from "@/components/pages/CvPrintView";
 import { ExpertiseView } from "@/components/pages/ExpertiseView";
 import { LegalView } from "@/components/pages/LegalView";
 import { PlaygroundView } from "@/components/pages/PlaygroundView";
@@ -39,10 +38,6 @@ export function allPaths(): { locale: Locale; path: string[] }[] {
 }
 
 export interface RenderContext {
-  /** Le CV complet (PDF) existe dans /public/cv/ pour la langue de la page… */
-  cvAvailable: boolean;
-  /** … et pour l'autre langue (lien « Version anglaise » / « French version »). */
-  cvOtherAvailable?: boolean;
   /** Badges de certification trouvés dans public/certifications/ (slug → chemin). */
   certLogos?: Record<string, string>;
   /** Le site en direct (liveUrl) accepte d'être affiché ici dans une iframe (voir lib/embeddable). */
@@ -61,14 +56,7 @@ export function renderResolved(resolved: Resolved, locale: Locale, ctx: RenderCo
     case "work":
       return <WorkView locale={locale} liveEmbed={ctx.liveEmbed ?? false} />;
     case "about":
-      return (
-        <AboutView
-          locale={locale}
-          cvAvailable={ctx.cvAvailable}
-          cvOtherAvailable={ctx.cvOtherAvailable ?? false}
-          certLogos={ctx.certLogos ?? {}}
-        />
-      );
+      return <AboutView locale={locale} certLogos={ctx.certLogos ?? {}} />;
     case "expertise":
       return <ExpertiseView locale={locale} />;
     case "playground":
@@ -79,7 +67,5 @@ export function renderResolved(resolved: Resolved, locale: Locale, ctx: RenderCo
     case "privacy":
     case "accessibility":
       return <LegalView page={resolved.key} locale={locale} />;
-    case "cvPdf":
-      return <CvPrintView locale={locale} cvAvailable={ctx.cvAvailable} />;
   }
 }

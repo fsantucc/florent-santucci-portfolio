@@ -3,7 +3,6 @@ import { ContactBand } from "@/components/home/HomeView";
 import { ShrinkToFit } from "@/components/ui/FitText";
 import { PageHead } from "@/components/ui/PageHead";
 import { getDictionary } from "@/content/dictionaries";
-import { contexts, skillGroups, skills } from "@/content/skills";
 import { buildExpertiseGroups } from "@/lib/expertise";
 import type { Locale } from "@/lib/i18n";
 
@@ -17,7 +16,6 @@ export function ExpertiseView({ locale }: { locale: Locale }) {
       <section className="section expertise-page">
         <div className="container">
           {groups.map((group, gi) => {
-            const key = skillGroups[gi]!;
             return (
               <section key={group.key} className="xm" aria-labelledby={`xm-${group.key}`}>
                 <header className="xm__head">
@@ -32,12 +30,10 @@ export function ExpertiseView({ locale }: { locale: Locale }) {
                     <tr>
                       <th scope="col">{group.title}</th>
                       <th scope="col">{t.expertise.provenBy}</th>
-                      <th scope="col">{t.expertisePage.contextLabel}</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {group.skills.map((skill, si) => {
-                      const ctx = skills[key][si]?.context ?? [];
+                    {group.skills.map((skill) => {
                       return (
                         <tr key={skill.name} data-reveal>
                           <th scope="row" className="xm__skill">
@@ -54,7 +50,6 @@ export function ExpertiseView({ locale }: { locale: Locale }) {
                               <span className="muted">{t.expertisePage.nothingYet}</span>
                             )}
                           </td>
-                          <td className="xm__ctx mono">{ctx.map((c) => contexts[c][locale]).join(" · ")}</td>
                         </tr>
                       );
                     })}
@@ -65,7 +60,7 @@ export function ExpertiseView({ locale }: { locale: Locale }) {
           })}
         </div>
       </section>
-      <ContactBand locale={locale} />
+      <ContactBand locale={locale} hideSkillsPath />
     </>
   );
 }

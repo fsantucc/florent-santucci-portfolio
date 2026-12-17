@@ -6,6 +6,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { CertBand } from "@/components/ui/CertBand";
 import { CaseVideo } from "@/components/case/CaseVideo";
+import { ExperienceBand } from "@/components/experience/ExperienceBand";
 import { liveSiteLabels } from "@/components/case/live-labels";
 import { LiveSite } from "@/components/case/LiveSite";
 import { NextLinePoster } from "@/components/visuals/NextLine";
@@ -132,6 +133,9 @@ export function HomeView({
         </div>
       </section>
 
+      {/* ── MÉTHODES : tapez S-E-O ou S-E-A (expériences chargées à la demande) ── */}
+      <ExperienceBand locale={locale} labels={t.methods} contactId="contact" caseHref={href(locale, "work", "localflow")} />
+
       {/* ── PROJETS CHOISIS ───────────────────────────────────── */}
       <section className="section selected" aria-labelledby="selected-title">
         <div className="container">
@@ -250,15 +254,15 @@ export function HomeView({
 
 export function ContactBand({
   locale,
-  hideBackgroundPath = false,
+  hideSkillsPath = false,
 }: {
   locale: Locale;
-  /** Sur la page À propos elle-même, le raccourci « Recruteur → Parcours et CV » est inutile. */
-  hideBackgroundPath?: boolean;
+  /** Sur la page Expertise elle-même, le raccourci « Ce que je sais faire » est inutile. */
+  hideSkillsPath?: boolean;
 }) {
   const t = getDictionary(locale);
   return (
-    <section className="section contact-band" aria-labelledby="contact-band-title">
+    <section id="contact" className="section contact-band" aria-labelledby="contact-band-title">
       <div className="container">
         <p className="label">{t.contact.label}</p>
         <h2 id="contact-band-title" className="contact-band__title display">
@@ -288,11 +292,11 @@ export function ContactBand({
                 {t.contact.seeNextline} ↗<span className="sr-only"> ({t.common.external})</span>
               </a>
             </li>
-            {!hideBackgroundPath && (
+            {!hideSkillsPath && (
               <li>
                 <span className="mono muted">{t.contact.forRecruiters}</span>
-                <Link href={href(locale, "about")} className="link">
-                  {t.contact.seeBackground} →
+                <Link href={href(locale, "expertise")} className="link">
+                  {t.contact.seeSkills} →
                 </Link>
               </li>
             )}

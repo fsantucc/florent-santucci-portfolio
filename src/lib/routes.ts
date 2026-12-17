@@ -14,12 +14,6 @@ export const routes = {
   legal: { fr: "mentions-legales", en: "legal-notice" },
   privacy: { fr: "confidentialite", en: "privacy" },
   accessibility: { fr: "accessibilite", en: "accessibility" },
-  /**
-   * CV complet, mis en page pour l'impression (deux feuilles A4).
-   * Page technique : ni liée, ni indexée. Elle sert à régénérer le PDF (`npm run cv:pdf`).
-   * Les anciennes adresses /fr/cv et /en/resume redirigent vers À propos (next.config.ts).
-   */
-  cvPdf: { fr: "cv-pdf", en: "cv-pdf" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof routes;

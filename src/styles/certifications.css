@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Certifications — le bandeau défilant des certifications Google (accueil).
+   Même grammaire que le reste du site : papier, graphite, vermillon,
+   Archivo en capitales, métadonnées en mono.
+   ========================================================================== */
+
+/* --- Bandeau des certifications ------------------------------------------ */
+
+.certband {
+  --certband-speed: 38s;
+  padding: var(--s-6) 0 var(--s-7);
+  border-block: 1px solid var(--night-line);
+  overflow: hidden;
+}
+
+.certband__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-6);
+}
+
+.certband__head .label {
+  color: var(--paper);
+  font-weight: 400;
+}
+
+.certband__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+/* Pause / Lecture : le défilement dure plus de 5 secondes (WCAG 2.2.2) */
+.certband__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-size: var(--t-micro);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.certband__toggle:hover {
+  border-color: var(--accent);
+}
+
+.certband__toggle span {
+  font-size: 0.8em;
+  letter-spacing: -0.1em;
+}
+
+.certband__verify {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--night-line);
+  padding-bottom: 0.15em;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.certband__verify:hover {
+  color: var(--accent-ink);
+  border-color: currentColor;
+}
+
+/* Bords fondus : les éléments entrent et sortent en douceur */
+.certband__viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.certband__track {
+  display: flex;
+  width: max-content;
+  animation: certband-scroll var(--certband-speed) linear infinite;
+}
+
+.certband__viewport:hover .certband__track,
+.certband[data-paused="true"] .certband__track {
+  animation-play-state: paused;
+}
+
+@keyframes certband-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.certband__group {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.certband__cell {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Séparateur : petit carré vermillon, rappel du « tri » */
+.certband__cell::after {
+  content: "";
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: clamp(1.5rem, 1rem + 2vw, 3rem);
+  background: var(--accent);
+  flex: none;
+}
+
+.certband__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-3) var(--s-2);
+}
+
+.certband__logo {
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 3rem + 1.5vw, 4.5rem);
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid var(--night-line);
+  border-radius: 50%;
+  background: var(--night-2);
+  overflow: hidden;
+}
+
+/* Badge rond qui a son propre fond (bachelor, certifications Google) : il remplit le cercle */
+.certband__logo--fill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.certband__mono {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" var(--wdth-condensed);
+  color: var(--paper);
+}
+
+.certband__text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.certband__index {
+  color: var(--muted);
+  font-size: var(--t-micro);
+}
+
+.certband__name {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 112;
+  white-space: nowrap;
+}
+
+.certband__meta {
+  color: var(--accent-ink);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 520px) {
+  .certband {
+    --certband-speed: 28s;
+  }
+}
+
+/* --- Mouvement réduit ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .certband__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: var(--margin);
+  }
+  .certband__track {
+    animation: none;
+    width: auto;
+  }
+  .certband__group {
+    flex-wrap: wrap;
+    row-gap: var(--s-4);
+  }
+  .certband__group[aria-hidden="true"] {
+    display: none;
+  }
+  .certband__cell:last-child::after {
+    display: none;
+  }
+  .certband__toggle {
+    display: none;
+  }
+}

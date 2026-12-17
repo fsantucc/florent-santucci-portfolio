@@ -124,11 +124,16 @@ const projectDirs = readdirSync(join(CONTENT, "projects"), { withFileTypes: true
   .filter((entry) => entry.isDirectory())
   .map((entry) => join(CONTENT, "projects", entry.name, "fr.ts"));
 
+const experienceFiles = readdirSync(join(CONTENT, "experiences"))
+  .filter((name) => name.endsWith(".fr.ts"))
+  .map((name) => join(CONTENT, "experiences", name));
+
 const jobs = [
   [join(CONTENT, "dictionaries", "fr.ts"), allFrench],
   ...projectDirs.map((file) => [file, allFrench]),
+  ...experienceFiles.map((file) => [file, allFrench]),
   [join(CONTENT, "legal.ts"), legalFrench],
-  [join(CONTENT, "cv.ts"), bilingual],
+  [join(CONTENT, "profile.ts"), bilingual],
   [join(CONTENT, "experiments.ts"), bilingual],
   [join(CONTENT, "skills.ts"), bilingual],
 ];

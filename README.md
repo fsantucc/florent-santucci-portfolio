@@ -5,7 +5,11 @@ l'agence web [NextLine](https://www.nextline.ch).
 Direction artistique « **Tri** » : trier le complexe, dessiner l'essentiel.
 
 Le site a deux lecteurs : d'abord les **prospects de NextLine** (le bouton principal mène
-à nextline.ch), ensuite les recruteurs et partenaires (parcours, CV en PDF, projets).
+à nextline.ch), ensuite les recruteurs et partenaires (compétences, certifications, projets).
+
+**Principe : le site montre ce que Florent sait faire, pas son passé.** Pas de CV en ligne,
+pas d'historique daté. Du parcours, seuls le bachelor en UX/UI design et Com'Si sont
+mentionnés (page À propos).
 
 - **Framework** : Next.js 16 (App Router) · React 19 · TypeScript strict
 - **Styles** : CSS structuré + design tokens (variables CSS), aucune bibliothèque UI
@@ -27,19 +31,18 @@ npm run dev          # http://localhost:3000 → redirige vers /fr
 | Commande                   | Rôle |
 | -------------------------- | ---- |
 | `npm run dev`              | serveur de développement |
-| `npm run build`            | build de production (32 pages générées à l'avance) |
+| `npm run build`            | build de production (30 pages générées à l'avance) |
 | `npm run start`            | sert le build de production |
 | `npm run typecheck`        | `tsc --noEmit` |
 | `npm run lint`             | ESLint (config Next.js core-web-vitals + TS) |
 | `npm run check`            | typecheck + lint + build — aussi lancé par GitHub Actions à chaque push (`.github/workflows/check.yml`) |
 | `npm run typo:fr`          | remet les espaces insécables des textes français (voir « Typographie ») |
-| `npm run cv:pdf`           | régénère les deux PDF du CV et leurs aperçus (voir « CV complet ») |
 | `npm run nextline:capture` | refait les captures de nextline.ch (voir « NextLine ») |
 
 Node.js ≥ 20.9 requis. `package-lock.json` fixe les versions : utiliser `npm ci` pour une
 installation identique à celle de Vercel.
 
-Les deux derniers scripts utilisent Playwright, qui n'est pas installé par défaut (il ne
+`npm run nextline:capture` utilise Playwright, qui n'est pas installé par défaut (il ne
 sert pas au site) : `npm i -D playwright && npx playwright install chromium`, une fois.
 
 ---
@@ -78,15 +81,18 @@ Tout le contenu est séparé de la présentation, dans `src/content/` :
 
 | Fichier                              | Contenu |
 | ------------------------------------ | ------- |
-| `site.ts`                            | e-mail affiché partout, **disponibilité** (phrase « ce que je cherche », `null` = masquée), LinkedIn et GitHub (`null` = masqués), liens NextLine (site et page « appel découverte »), adresse légale, portrait, chemins du CV |
+| `site.ts`                            | e-mail affiché partout, **disponibilité** (phrase « ce que je cherche », `null` = masquée), LinkedIn et GitHub (`null` = masqués), liens NextLine (site et page « appel découverte »), adresse légale, portrait |
 | `dictionaries/fr.ts`, `en.ts`        | tous les textes d'interface et les titres/descriptions Google de chaque page (mêmes clés dans les deux langues — TypeScript le vérifie). `meta.jobTitle` = le titre professionnel, repris partout (accueil, CV, données structurées) |
 | `projects/<projet>/meta.ts`          | slug, année, statut (`real` / `concept`), catégories, couleurs |
 | `projects/<projet>/fr.ts`, `en.ts`   | étude de cas : encadré « En 30 secondes » (`brief`), description Google si le résumé dépasse 155 caractères (`seoDescription`), puis les blocs typés (`text`, `list`, `flow`, `table`, `code`…) |
 | `projects/index.ts`                  | ordre d'affichage des projets |
-| `skills.ts`                          | compétences et projets qui les prouvent |
+| `skills.ts`                          | compétences et projets qui les prouvent (page Expertise, accueil) |
 | `experiments.ts`                     | entrées du Playground (ajouter un objet = ajouter une entrée ; `links` = lien vers le code, ex. le dépôt GitHub) |
-| `cv.ts`                              | tout le CV : formation, expériences, langues (`rank` = niveau CECR 1–6), outils, certifications ; `updated` = date « Mis à jour » du PDF |
+| `profile.ts`                         | langues, diplôme (le bachelor) et certifications (page À propos, bandeau de l'accueil) — sans historique daté |
 | `legal.ts`                           | mentions légales, confidentialité (nLPD), accessibilité — avec la date de mise à jour de chaque page |
+| `experiences/seo.fr.ts`, `seo.en.ts` | l'expérience cachée « SEO » de l'accueil : les dix cartes, leurs visuels (données fictives) et la synthèse (voir plus bas) |
+| `experiences/sea.fr.ts`, `sea.en.ts` | l'expérience cachée « SEA » : les onze cartes, leurs visuels, la synthèse et la passerelle SEO + SEA |
+| `experiences/sem.fr.ts`, `sem.en.ts` | l'expérience cachée « SEM » : les dix cartes, leurs visuels et la finale SEO + SEA = SEM |
 
 ### Typographie française
 
@@ -135,42 +141,33 @@ PyCraft utilise sa bande-annonce, capturée dans le vrai jeu avec `scripts/video
 d'emploi en tête de `record.cjs`) : 1600 × 900 (4,3 Mo) et 960 × 540 pour mobile (1,2 Mo),
 obtenue avec `ffmpeg -i pycraft-apercu.mp4 -vf scale=960:540 -c:v libx264 -crf 27 -movflags +faststart -an pycraft-apercu-mobile.mp4`.
 
-### CV complet (PDF)
+### Diplôme et certifications Google
 
-Il n'y a plus de page CV : `/fr/cv` et `/en/resume` redirigent vers À propos (redirection
-permanente, `next.config.ts`), qui présente le parcours, les certifications et un bloc
-« CV complet » pour télécharger le PDF : **`public/cv/florent-santucci-cv.pdf`** (FR) et
-**`public/cv/florent-santucci-resume.pdf`** (EN). Le bloc et le bouton n'apparaissent que si
-le fichier existe (vérifié au build).
+Le bachelor (`profile.ts`, `degree`) et les quatre certifications (`certifications`) s'affichent
+dans le bandeau défilant de l'accueil (avec un bouton Pause) et sur la page À propos, chacun avec
+son badge rond, dans `public/certifications/` :
 
-Le PDF n'est pas fait à la main : c'est l'impression d'une page technique, `/fr/cv-pdf` et
-`/en/cv-pdf` (ni liée ni indexée), qui compose le CV sur deux feuilles A4
-(`src/components/cv/CvDocument.tsx`, styles en fin de `cv.css`) à partir de `cv.ts`,
-`skills.ts` et des projets. Après une modification :
+| Fichier                          | Badge                                                        |
+| -------------------------------- | ------------------------------------------------------------ |
+| `bachelor-ux-ui.webp`            | le badge du bachelor UX/UI Design                            |
+| `google-ads.webp`                | logo Google Ads                                              |
+| `google-analytics-4.webp`        | logo Google Analytics                                        |
+| `google-marketing-platform.webp` | logo Google Marketing Platform                               |
+| `google-ad-manager.webp`         | logo Google Ad Manager                                       |
 
-1. changer la date `updated` dans `cv.ts` ;
-2. lancer le site (`npm run build && npm start`, ou `npm run dev`) ;
-3. dans un autre terminal : `npm run cv:pdf` — les deux PDF (balisés, titrés) et les quatre
-   aperçus `public/cv/apercu-{fr,en}-{1,2}.webp` sont refaits.
-
-Le document doit tenir en deux pages : si un ajout le fait déborder, raccourcir un texte
-plutôt que réduire la taille des caractères.
-
-### Certifications Google
-
-Les quatre certifications (`cv.ts`, `certifications`) s'affichent dans le bandeau défilant
-de l'accueil (avec un bouton Pause), sur la page À propos et dans le CV. Sans image, chacune
-a un monogramme (Ads, GA4, GMP, GAM). Pour afficher les **badges officiels** : les
-télécharger depuis Google Skillshop et les déposer dans `public/certifications/` sous ces
-noms exacts — `google-ads`, `google-analytics-4`, `google-marketing-platform`,
-`google-ad-manager` — en `.svg`, `.png` ou `.webp` (carré, idéalement 256 × 256 px, fond
-transparent). Ils sont détectés au build : redéployer après les avoir ajoutés.
+Les badges Google reprennent le cadre du badge du bachelor (fond nuit, filet crème au même
+rayon) avec le logo du produit au centre. Un badge est une image **carrée** (384 × 384 px)
+composée pour un cercle : le site coupe les coins et la fait remplir le cercle. Pour en
+remplacer un, garder le nom exact (`<slug>.webp`, `.png` ou `.svg`) ; sans image, un
+monogramme s'affiche (UX, Ads, GA4, GMP, GAM). Les images sont détectées au build :
+redéployer après un changement.
 
 ### Portrait
 
-`public/portrait.jpg` (1087 × 1447, recadré en 4:5 par le CSS) et sa version réduite pour
-le CV, `public/cv/portrait-cv.jpg` (480 × 639). Pour le changer : remplacer les deux fichiers
-et mettre à jour `portrait` et `cvPortrait` dans `src/content/site.ts`.
+`public/florent-santucci.jpg` (1086 × 1448, recadré en 4:5 par le CSS), sur la page À propos et
+dans les données lues par Google. Pour le changer : ajouter la nouvelle photo sous un **autre nom**
+(sinon les navigateurs et le cache de Vercel peuvent garder l'ancienne), supprimer l'ancienne et
+mettre à jour `portrait` dans `src/content/site.ts`.
 
 ### NextLine : une capture datée, et le vrai site sur demande
 
@@ -201,6 +198,56 @@ dans `NextLine.tsx` et celle des légendes dans `projects/nextline/fr.ts` et `en
 
 Sur la carte de l'accueil, PyCraft montre de même sa vidéo (`coverVideo` du projet).
 
+### Expériences cachées « SEO », « SEA » et « SEM » (tapez S·E·O, S·E·A ou S·E·M)
+
+Sur l'accueil, juste après « Approche », le bandeau **Méthodes** montre trois claviers : taper
+**S-E-O**, **S-E-A** ou **S-E-M** n'importe où sur la page (hors champ de saisie) ouvre la
+méthode correspondante dans une fenêtre plein écran, carte par carte, jusqu'à une synthèse
+avec un bouton vers le contact. Les trois mots partagent « S-E » : les trois lignes
+s'allument, la troisième lettre choisit. Le bouton « Ouvrir » de chaque ligne fait de même
+sans clavier (mobile, tablette) ; `/fr#seo`, `/fr#sea`, `/fr#sem` (ou `/en#…`) ouvrent
+directement.
+
+- **SEO** : dix cartes (marché → mesure) sur le cas fictif de LocalFlow, puis la synthèse.
+- **SEA** : onze cartes (business → rentabilité) sur le même atelier fictif, un mois de
+  campagne raconté de bout en bout (CHF 600 → 380 clics → 34 rendez-vous → CHF 3 970 de
+  chiffre d'affaires), puis la synthèse et l'encadré « SEO + SEA ».
+- **SEM** : dix cartes (objectifs → croissance) qui coordonnent les deux leviers sur le même
+  atelier : opportunités SEO / SEA, page de résultats, échanges entre leviers, budget par
+  scénario, promesse tenue ou rompue, données rapprochées du carnet de rendez-vous, système
+  qui grandit sur deux ans. Finale : SEO + SEA = SEM, vers « Acquisition & croissance ».
+- **Passer de l'une à l'autre** : les touches S·E·O / S·E·A / S·E·M en haut de la fenêtre, ou
+  les liens « Découvrir la méthode … » de la synthèse ; la fenêtre reste ouverte.
+- **Contenu** : `src/content/experiences/seo.*.ts`, `sea.*.ts` et `sem.*.ts` (titres, textes,
+  listes, phrases à retenir, données des visuels, synthèse) ; les textes du bandeau sont dans
+  les dictionnaires (`methods`). Lancer `npm run typo:fr` après une modification en français.
+- **Données fictives** : chaque visuel le dit dans sa légende, et les chiffres se recoupent
+  d'une méthode à l'autre. Faits vérifiés : seuils des Core Web Vitals (SEO, carte 08 :
+  LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1) ; annonces responsives (SEA, carte 06 : jusqu'à 15
+  titres de 30 caractères et 4 descriptions de 90, Google en affiche 3 et 2) ; noms des
+  stratégies d'enchères (SEA, carte 08 : « CPA cible » et « ROAS cible » depuis juin 2026) ;
+  « événements clés », le nom des conversions dans Google Analytics 4 (SEM, carte 08).
+- **Code** : `components/experience/ExperienceBand.tsx` (bandeau, détection des touches,
+  chargement), `ExperienceDialog.tsx` (fenêtre, sélecteur de méthode, navigation, synthèse),
+  `SeoVisuals.tsx`, `SeaVisuals.tsx` et `SemVisuals.tsx` (les visuels, et la finale SEM),
+  `shared.tsx` (pièces communes : formats, liaisons, plan de la synthèse).
+- **Styles** : `styles/experience.css` pour le bandeau (chargé avec le site) ;
+  `styles/experience-window.css` pour la fenêtre et tous les visuels, chargé seulement à
+  l'ouverture d'une méthode (préfixes `sx-` et `xv-` ; univers via `.sx[data-exp="sea"]` et
+  `.sx[data-exp="sem"]`).
+- **Performance** : la fenêtre, ses styles et le contenu ne sont chargés qu'à l'ouverture (dès
+  « S-E », pour être prêts à la troisième lettre), une méthode et une langue à la fois ;
+  rien de plus dans la page au chargement.
+- **Accessibilité** : `<dialog>` natif (focus gardé dans la fenêtre, Échap pour fermer), flèches
+  ← → et rail d'étapes, balayage sur mobile, annonce de chaque étape aux lecteurs d'écran,
+  rien ne se déclenche pendant la saisie dans un champ, version sans animation si le visiteur
+  réduit les animations.
+- **Ajouter une méthode** : un identifiant dans `ExperienceId` et `experienceIds`
+  (`content/experiences/types.ts`), son type de contenu, ses fichiers `*.fr.ts` / `*.en.ts`, ses
+  visuels (un composant comme `SemVisuals.tsx`, branché dans `StepVisual`), son chargeur dans
+  `ExperienceBand.tsx` et sa ligne dans les dictionnaires (`methods.items`). La fenêtre, la
+  navigation, le sélecteur et les styles de base sont communs.
+
 ### Ajouter un projet
 
 1. Créer `src/content/projects/<slug>/{meta,fr,en}.ts` (copier un projet existant, `brief` compris).
@@ -224,18 +271,17 @@ src/
   components/
     layout/   Nav (menu mobile, sélecteur FR/EN, lien NextLine), Footer, SiteShell, MotionEffects
     home/     HomeView (+ bandeau Contact), SortField (élément signature), ExpertiseIndex
+    experience/ ExperienceBand (bandeau S·E·O / S·E·A / S·E·M), ExperienceDialog (fenêtre), SeoVisuals, SeaVisuals, SemVisuals, shared
     work/     WorkView, WorkIndex (filtre + aperçu)
     case/     CaseStudyView (+ « En 30 secondes »), Blocks, LiveSite (fenêtre nextline.ch), CaseVideo
     visuals/  maquettes codées des concepts (HTML/CSS/SVG, container queries), Shot et captures réelles (PyCraft, NextLine)
-    pages/    About, Expertise, Playground, Contact, Legal, CvPrintView (page technique du PDF)
-    cv/       CvDocument (le CV sur deux feuilles A4)
+    pages/    About, Expertise, Playground, Contact, Legal
     ui/       PageHead, SectionHead, StatusTag, FitText, CopyEmail, CertBand, MotionToggle, CurrentYear…
   content/    tout le contenu (voir plus haut)
   fonts/      Archivo, Instrument Serif, Instrument Sans, IBM Plex Mono (woff2) et leurs licences
   lib/        i18n, routes (table des URLs), router, seo (metadata, JSON-LD), contact, embeddable, highlight
-  styles/     tokens.css · base.css · layout.css · home.css · work.css · case.css · visuals.css · pages.css · cv.css · playground.css
+  styles/     tokens.css · base.css · layout.css · home.css · work.css · case.css · visuals.css · pages.css · certifications.css · playground.css · experience.css (+ experience-window.css, chargée à l'ouverture)
 scripts/
-  cv/         pdf.cjs — CV en PDF + aperçus
   nextline/   capture.cjs — captures de nextline.ch
   typo/       fr-nbsp.mjs — espaces insécables
   og/ · shots/ · video/   images de partage, captures et vidéo de PyCraft
@@ -255,16 +301,15 @@ tools/pyra/   l'outil Python réel présenté dans l'étude de cas Pyra
 | Playground    | `/fr/playground`         | `/en/playground`      |
 | Contact       | `/fr/contact`            | `/en/contact`         |
 | Légal         | `/fr/mentions-legales`, `/fr/confidentialite`, `/fr/accessibilite` | `/en/legal-notice`, `/en/privacy`, `/en/accessibility` |
-| CV imprimable (technique) | `/fr/cv-pdf` | `/en/cv-pdf` |
 
 `/` redirige vers `/fr`, ou vers `/en` si le visiteur a déjà choisi l'anglais (cookie `fs_locale`).
-`/fr/cv` et `/en/resume` (ancienne page CV) redirigent vers À propos.
+Les anciennes adresses du CV (`/fr/cv`, `/en/resume`, `/fr/cv-pdf`, `/en/cv-pdf`) redirigent vers À propos.
 
 ### SEO
 
 - Titres et descriptions par page : `seo` dans `src/content/dictionaries/fr.ts` / `en.ts` ;
   pour les études de cas, `seoDescription` (ou, à défaut, le résumé).
-- Pages légales, page du CV imprimable et 404 en `noindex` ; les premières hors sitemap.
+- Pages légales et 404 en `noindex` ; les pages légales hors sitemap.
 - Données structurées : `Person` sur l'accueil (titre, NextLine, LinkedIn, GitHub),
   `CreativeWork` sur chaque étude de cas.
 - Domaine canonique : **`https://www.florentsantucci.ch`** (avec `www`, comme le domaine

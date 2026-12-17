@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { cv } from "@/content/cv";
+import { profile } from "@/content/profile";
 import { getDictionary } from "@/content/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { MotionToggle } from "./MotionToggle";
 
 /**
- * Bandeau défilant des certifications Google (accueil).
+ * Bandeau défilant du diplôme et des certifications Google (accueil).
  * - Deux copies de la liste pour une boucle sans couture (la 2e est cachée aux lecteurs d'écran).
  * - Un bouton Pause / Lecture (le défilement dure plus de 5 secondes : WCAG 2.2.2),
  *   pause au survol ; liste fixe, sans bouton, si le visiteur réduit les animations.
@@ -14,17 +14,21 @@ import { MotionToggle } from "./MotionToggle";
  */
 export function CertBand({ locale, logos = {} }: { locale: Locale; logos?: Record<string, string> }) {
   const t = getDictionary(locale);
-  const c = cv.certifications;
-  const items = c.items.map((item) => ({ ...item, logo: logos[item.slug] ?? null }));
+  const c = profile.certifications;
+  // Le bachelor d'abord, puis les certifications Google : chacun son badge rond, qui remplit le cercle
+  const items = [
+    { ...profile.degree, logo: logos[profile.degree.slug] ?? null, meta: t.certs.degree },
+    ...c.items.map((item) => ({ ...item, logo: logos[item.slug] ?? null, meta: `Certified · ${c.year}` })),
+  ];
 
   const group = (copy: boolean) => (
     <ul className="certband__group" role="list" aria-hidden={copy || undefined}>
       {items.map((item, i) => (
         <li key={item.slug} className="certband__cell">
           <div className="certband__item">
-            <span className="certband__logo" aria-hidden="true">
+            <span className={`certband__logo${item.logo ? " certband__logo--fill" : ""}`} aria-hidden="true">
               {item.logo ? (
-                <Image src={item.logo} alt="" width={64} height={64} />
+                <Image src={item.logo} alt="" width={128} height={128} />
               ) : (
                 <span className="certband__mono">{item.mono}</span>
               )}
@@ -34,7 +38,7 @@ export function CertBand({ locale, logos = {} }: { locale: Locale; logos?: Recor
                 {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
               </span>
               <span className="certband__name">{item.name}</span>
-              <span className="certband__meta mono">Certified · {c.year}</span>
+              <span className="certband__meta mono">{item.meta}</span>
             </span>
           </div>
         </li>

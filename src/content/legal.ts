@@ -28,7 +28,7 @@ export const legal: Record<"legal" | "privacy" | "accessibility", Record<Locale,
         {
           title: "Nature du site",
           body: [
-            "florentsantucci.ch est le portfolio personnel de Florent Santucci. Il présente son parcours, ses compétences et ses projets. Il ne vend aucun produit ni service en ligne.",
+            "florentsantucci.ch est le portfolio personnel de Florent Santucci. Il présente ses compétences et ses projets. Il ne vend aucun produit ni service en ligne.",
             "L'agence NextLine, cofondée par Florent Santucci, dispose de son propre site (nextline.ch) et de ses propres mentions légales.",
           ],
         },
@@ -61,7 +61,7 @@ export const legal: Record<"legal" | "privacy" | "accessibility", Record<Locale,
         {
           title: "Nature of the site",
           body: [
-            "florentsantucci.ch is the personal portfolio of Florent Santucci. It presents his background, skills and projects. It sells no products or services online.",
+            "florentsantucci.ch is the personal portfolio of Florent Santucci. It presents his skills and projects. It sells no products or services online.",
             "The NextLine agency, co-founded by Florent Santucci, has its own website (nextline.ch) and its own legal notice.",
           ],
         },

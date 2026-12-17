@@ -6,7 +6,7 @@
  */
 const fr = {
   meta: {
-    /** Titre professionnel : le même partout (accueil, CV, données structurées). */
+    /** Titre professionnel : le même partout (accueil, données structurées). */
     jobTitle: "Designer UX/UI & stratégie digitale",
     ogAlt: "Florent Santucci — Trier le complexe. Dessiner l'essentiel.",
     caseSuffix: "étude de cas",
@@ -16,7 +16,7 @@ const fr = {
     home: {
       title: "Florent Santucci — Designer UX/UI & stratégie digitale",
       description:
-        "Designer UX/UI et stratégie digitale en Suisse romande, cofondateur de l'agence web NextLine : interfaces, sites, référencement. Projets et parcours.",
+        "Designer UX/UI et stratégie digitale en Suisse romande, cofondateur de l'agence web NextLine : interfaces, sites, référencement. Projets et compétences.",
     },
     work: {
       title: "Projets UX/UI, web, SEO et Python",
@@ -26,7 +26,7 @@ const fr = {
     about: {
       title: "À propos : designer UX/UI et NextLine",
       description:
-        "Bachelor Designer UX/UI, près de deux ans de webdesign et SEO, quatre certifications Google, École 42 Lausanne et cofondateur de NextLine.",
+        "Designer UX/UI titulaire d'un bachelor, stratégie digitale et SEO, quatre certifications Google. Cofondateur de NextLine, au cursus de l'École 42 Lausanne.",
     },
     expertise: {
       title: "Expertise : UX/UI, web, SEO et code",
@@ -42,10 +42,6 @@ const fr = {
       title: "Contact et projets de site",
       description:
         "Un projet de site ou de référencement ? Passez par NextLine, l'agence que j'ai cofondée. Pour tout le reste, écrivez-moi : je réponds personnellement.",
-    },
-    cvPdf: {
-      title: "CV imprimable",
-      description: "Le CV complet de Florent Santucci, mis en page pour l'impression A4.",
     },
   },
   nav: {
@@ -77,8 +73,6 @@ const fr = {
     verified: "Vérifié",
     year: "Année",
     status: "Statut",
-    downloadCv: "Télécharger le CV (PDF)",
-    otherCv: "Version anglaise (PDF)",
     email: "E-mail",
     copy: "Copier",
     copied: "Copié",
@@ -122,6 +116,43 @@ const fr = {
       { title: "Entrepreneuriat", body: "Cofondateur de NextLine : penser offre, prix et clients." },
     ],
   },
+  methods: {
+    label: "Méthodes",
+    lines: ["Le SEO construit.", "Le SEA accélère.", "Le SEM orchestre."],
+    keyboard: "Tapez S·E·O, S·E·A ou S·E·M n'importe où sur cette page : la méthode s'ouvre, étape par étape.",
+    touch: "Touchez une méthode pour l'ouvrir, étape par étape.",
+    open: "Ouvrir",
+    loading: "Ouverture…",
+    items: [
+      {
+        id: "seo",
+        name: "SEO",
+        label: "Méthode SEO",
+        title: "Construire une visibilité organique durable.",
+        line: "Une stratégie SEO ne commence pas par des mots-clés : elle commence par une analyse.",
+        meta: "10 étapes · 3 min",
+        openLabel: "la méthode SEO",
+      },
+      {
+        id: "sea",
+        name: "SEA",
+        label: "Méthode SEA",
+        title: "Accélérer l'acquisition grâce à la publicité.",
+        line: "Comment je transforme un budget publicitaire en acquisition rentable.",
+        meta: "11 étapes · 4 min",
+        openLabel: "la méthode SEA",
+      },
+      {
+        id: "sem",
+        name: "SEM",
+        label: "Méthode SEM",
+        title: "Orchestrer les deux pour développer la croissance.",
+        line: "SEO et SEA sont deux leviers. Comment les faire travailler ensemble ?",
+        meta: "10 étapes · 4 min",
+        openLabel: "la méthode SEM",
+      },
+    ],
+  },
   selected: {
     label: "Projets choisis",
     title: "Six projets, six façons de résoudre un problème.",
@@ -144,9 +175,9 @@ const fr = {
     title: ["Un site,", "un projet,", "une idée ?"],
     body: "Pour un site ou du référencement, le plus rapide est NextLine : Maxim et moi répondons sous 24 heures ouvrables. Pour tout le reste, écrivez-moi directement.",
     ctaNextline: "Réserver un appel avec NextLine",
-    forRecruiters: "Recruteur",
+    forRecruiters: "Recruteur, partenaire",
     forClients: "Client",
-    seeBackground: "Parcours et CV",
+    seeSkills: "Ce que je sais faire",
     seeNextline: "Découvrir nextline.ch",
   },
   footer: {
@@ -193,11 +224,11 @@ const fr = {
     portraitAlt: "Portrait de Florent Santucci",
     sections: [
       {
-        label: "Parcours",
-        title: "Pas une ligne droite, mais une direction.",
+        label: "Métier",
+        title: "Partir des besoins, pas de l'esthétique.",
         body: [
-          "J'ai obtenu un Bachelor Designer UX/UI à la FIM CCI de Saint-Lô (Campus 2), major de ma promotion. J'y ai appris à partir des besoins des gens plutôt que de l'esthétique, à structurer avant de dessiner, et à défendre une décision de design.",
-          "J'ai fait mon stage de diplôme chez Com'Si, qui m'a ensuite embauché : près de deux ans comme webdesigner et consultant SEO, en télétravail. J'ai contribué à plus de trente sites : création, refontes, maquettes, optimisation on-page et off-page, rapports de performance.",
+          "Titulaire d'un bachelor en UX/UI design, je conçois des interfaces et des sites en partant des besoins des gens plutôt que de l'esthétique : structurer avant de dessiner, puis défendre chaque décision de design.",
+          "J'ai travaillé pour [Com'Si](https://agencecomsi.fr/), agence web à Aix-en-Provence, sur la création de sites et le référencement. Je réalise des sites de bout en bout — création, refonte, maquettes — et je fais en sorte qu'on les trouve : référencement on-page et off-page, suivi des performances.",
         ],
       },
       {
@@ -235,22 +266,15 @@ const fr = {
       "IA générative comme outil de prototypage",
     ],
     languagesLabel: "Langues",
-    certsLabel: "Certifications Google",
-    certsNote: "Obtenues en 2026 sur Google Skillshop.",
-    cv: {
-      label: "CV complet",
-      title: "Tout le détail, en deux pages.",
-      body: "Le parcours daté, toutes les expériences, y compris hors du web, la formation, les compétences, les outils, les langues et une sélection de projets.",
-      contents: ["Parcours daté", "Toutes les expériences", "Formation", "Compétences", "Outils et langues", "Projets choisis"],
-      format: "PDF · A4 · 2 pages",
-    },
+    certsLabel: "Diplôme et certifications",
+    certsNote: "Certifications Google obtenues en 2026 sur Skillshop.",
+    degree: "Diplôme",
   },
   expertisePage: {
     title: "Expertise",
     intro:
       "Quatre domaines, sans pourcentages ni étoiles : une compétence se prouve par des projets. Chaque ligne renvoie à l'endroit où elle est démontrée.",
-    contextLabel: "Où je l'ai pratiqué",
-    nothingYet: "Pratiqué en formation et en agence",
+    nothingYet: "Outil de maquettage et de prototypage",
   },
   playgroundPage: {
     title: "Playground",
@@ -279,34 +303,11 @@ const fr = {
   },
   /** Bandeau des certifications Google (accueil). */
   certs: {
-    label: "Certifications Google",
+    label: "Diplôme et certifications",
+    degree: "Diplôme",
     link: "Le programme Google Skillshop",
     pause: "Pause",
     play: "Lecture",
-  },
-  /** Page technique /fr/cv-pdf (non indexée). */
-  cvPrint: {
-    title: "CV imprimable",
-    body: "Cette page sert à produire le CV en PDF. Imprimez-la (A4, marges nulles, graphiques d'arrière-plan cochés) ou lancez npm run cv:pdf.",
-    download: "Télécharger le PDF",
-  },
-  /** Le CV complet (PDF) : intitulés du document. */
-  cvDoc: {
-    kicker: "Curriculum vitæ",
-    profile: "Profil",
-    profileText:
-      "Designer UX/UI de formation, j'ai contribué à plus de 30 sites web (création, refonte, SEO) avant de cofonder NextLine, agence web de la région lausannoise. J'apprends aujourd'hui la programmation à l'École 42.",
-    experience: "Expérience professionnelle",
-    otherExperience: "Autres expériences",
-    education: "Formation",
-    projects: "Projets choisis",
-    skills: "Compétences",
-    tools: "Outils",
-    languages: "Langues",
-    certifications: "Certifications Google",
-    updated: "Mis à jour",
-    page: "Page",
-    footer: "Études de cas, projets et code : tout est en ligne.",
   },
   contactPage: {
     title: "Contact",
