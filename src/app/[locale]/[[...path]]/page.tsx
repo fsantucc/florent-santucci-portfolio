@@ -44,10 +44,11 @@ export default async function Page({ params }: { params: Params }) {
 
   // Le vrai site (nextline.ch) peut s'ouvrir dans une iframe, à la demande, s'il l'autorise
   // (en-têtes relus au plus toutes les heures) ; sinon, la fenêtre montre seulement la capture.
+  // Page Projets et étude de cas seulement : l'accueil montre les projets en carrousel, en vignettes.
   const liveUrl =
     resolved.kind === "case"
       ? getProject(resolved.slug)?.liveUrl
-      : resolved.key === "home" || resolved.key === "work"
+      : resolved.key === "work"
         ? getProject("nextline")?.liveUrl
         : undefined;
   const liveEmbed = liveUrl ? await isEmbeddable(liveUrl) : false;

@@ -201,7 +201,7 @@ export const legal: Record<"legal" | "privacy" | "accessibility", Record<Locale,
     fr: {
       title: "Accessibilité",
       description: "Le niveau visé (WCAG 2.2 AA), ce qui est en place sur florentsantucci.ch, les limites connues et comment signaler un obstacle.",
-      updated: "Dernière mise à jour : 16 décembre 2026",
+      updated: "Dernière mise à jour : 18 décembre 2026",
       sections: [
         {
           title: "Objectif",
@@ -212,7 +212,7 @@ export const legal: Record<"legal" | "privacy" | "accessibility", Record<Locale,
           body: [
             "Navigation complète au clavier, focus toujours visible, lien d'évitement vers le contenu.",
             "Contrastes de texte vérifiés page par page avec l'outil axe-core, structure de titres cohérente, HTML sémantique.",
-            "Animations désactivées si votre système demande de réduire les mouvements. Le bandeau défilant des certifications a un bouton Pause et s'arrête au survol. Aucune information n'est transmise uniquement par une animation, une couleur ou un survol.",
+            "Animations désactivées si votre système demande de réduire les mouvements. Le bandeau défilant des certifications a un bouton Pause et s'arrête au survol. Le carrousel des projets de l'accueil a lui aussi un bouton Pause, s'arrête au survol et dès que le clavier y entre, et ne défile pas seul si votre système demande de réduire les mouvements. Aucune information n'est transmise uniquement par une animation, une couleur ou un survol.",
             "Formulaire de contact avec libellés explicites, messages d'erreur liés aux champs et récapitulatif des erreurs.",
           ],
         },
@@ -231,7 +231,7 @@ export const legal: Record<"legal" | "privacy" | "accessibility", Record<Locale,
     en: {
       title: "Accessibility",
       description: "The target level (WCAG 2.2 AA), what is in place on florentsantucci.ch, known limitations and how to report a barrier.",
-      updated: "Last updated: 16 December 2026",
+      updated: "Last updated: 18 December 2026",
       sections: [
         { title: "Goal", body: ["This site targets WCAG 2.2 level AA. Accessibility is part of the design, not an end-of-project check."] },
         {
@@ -239,7 +239,7 @@ export const legal: Record<"legal" | "privacy" | "accessibility", Record<Locale,
           body: [
             "Full keyboard navigation, always-visible focus, a skip link to the content.",
             "Text contrast checked page by page with axe-core, a consistent heading structure, semantic HTML.",
-            "Animations are switched off if your system asks for reduced motion. The scrolling certifications band has a Pause button and stops on hover. No information relies only on animation, colour or hover.",
+            "Animations are switched off if your system asks for reduced motion. The scrolling certifications band has a Pause button and stops on hover. The projects carousel on the home page also has a Pause button, stops on hover and as soon as the keyboard enters it, and doesn't advance on its own if your system asks for reduced motion. No information relies only on animation, colour or hover.",
             "Contact form with explicit labels, errors linked to their fields and an error summary.",
           ],
         },

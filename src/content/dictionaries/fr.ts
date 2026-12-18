@@ -103,11 +103,32 @@ const fr = {
   },
   intro: {
     label: "Approche",
-    title: "Le design et la technique ne sont pas deux métiers séparés.",
+    /** [[mot]] : le design (italique, sélectionné comme un calque) · {{mot}} : la technique (police de code). */
+    title: "Le [[design]] et la {{technique}} ne sont pas deux métiers séparés.",
+    quote: "Une interface est une promesse. Le code est ce qui permet de la tenir.",
     body: [
-      "Une interface est une promesse. Le code est ce qui permet de la tenir. Entre les deux, il y a des utilisateurs, des contraintes techniques, du référencement et des objectifs concrets.",
+      "Entre les deux, il y a des utilisateurs, des contraintes techniques, du référencement et des objectifs concrets.",
       "J'ai été formé au design UX/UI, j'ai travaillé sur des dizaines de sites, et j'apprends aujourd'hui la programmation en profondeur à l'École 42. C'est cet ensemble que j'aime penser.",
     ],
+    /** La même carte, côté maquette et côté code : on glisse la poignée pour passer de l'un à l'autre. */
+    split: {
+      design: "Interface",
+      code: "Code",
+      frame: "Maquette — appel découverte",
+      file: "DiscoveryCall.tsx",
+      css: "card.css",
+      slider: "Comparer l'interface et son code",
+      value: "{design} % interface, {code} % code",
+      caption: "Glissez la poignée : la même carte, dessinée puis codée.",
+      card: {
+        eyebrow: "Appel découverte",
+        title: "Parlons de votre site.",
+        text: "Réponse sous 24 heures ouvrables.",
+        team: "NextLine",
+        cta: "Choisir un créneau",
+      },
+    },
+    pillarsLabel: "Un seul métier, cinq savoir-faire",
     pillars: [
       { title: "Design", body: "Comprendre les besoins, structurer, dessiner des interfaces claires." },
       { title: "Technique", body: "Savoir ce qui est réalisable, et comment cela se construit." },
@@ -157,6 +178,19 @@ const fr = {
     label: "Projets choisis",
     title: "Six projets, six façons de résoudre un problème.",
     note: "Deux projets réels, quatre concepts personnels — chacun est clairement identifié.",
+    /** Carrousel : défile seul, se parcourt au clic, au glissé et au clavier. */
+    carousel: {
+      name: "Les six projets",
+      role: "carrousel",
+      slide: "projet",
+      of: "{n} sur {total}",
+      hint: "Glissez pour voir les six projets",
+      pause: "Mettre le défilement en pause",
+      play: "Relancer le défilement",
+      goTo: "Aller au projet",
+      drag: "Glisser",
+      open: "Ouvrir",
+    },
   },
   expertise: {
     label: "Expertise",

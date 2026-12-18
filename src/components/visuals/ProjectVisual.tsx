@@ -8,6 +8,20 @@ import { NexusSystem } from "./NexusSystem";
 import { PycraftInterface, PycraftMap, PycraftScenes } from "./PyCraft";
 import { PyraFlow, PyraTerminal } from "./Pyra";
 
+/**
+ * Hauteur / largeur de chaque vignette de couverture (mesurée dans le navigateur, arrondie au-dessus).
+ * Sert au carrousel de l'accueil : la vignette est réduite juste assez pour tenir entière dans son cadre.
+ * À remesurer si une couverture change de proportions.
+ */
+export const coverRatios: Partial<Record<VisualKey, number>> = {
+  "nextline-site": 0.64,
+  "pycraft-interface": 0.57,
+  "aurora-identity": 0.49,
+  "localflow-serp": 0.81,
+  "nexus-dashboard": 0.67,
+  "pyra-terminal": 0.35,
+};
+
 interface ProjectVisualProps {
   visual: VisualKey;
   locale: Locale;

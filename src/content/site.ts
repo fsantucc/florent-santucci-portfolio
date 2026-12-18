@@ -4,7 +4,7 @@
  */
 export const site = {
   /** Dernière mise à jour du contenu (AAAA-MM-JJ) : lastmod du sitemap. À changer après une modification des textes. */
-  updated: "2026-12-17",
+  updated: "2026-12-18",
   name: "Florent Santucci",
   /**
    * Domaine principal = celui que Vercel sert réellement (l'autre y redirige).

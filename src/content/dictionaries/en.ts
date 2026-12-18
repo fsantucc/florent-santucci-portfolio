@@ -98,11 +98,31 @@ const en: Dictionary = {
   },
   intro: {
     label: "Approach",
-    title: "Design and technology are not two separate jobs.",
+    /** [[word]]: design (italic, selected like a layer) · {{word}}: technology (code font). */
+    title: "[[Design]] and {{technology}} are not two separate jobs.",
+    quote: "An interface is a promise. Code is what keeps it.",
     body: [
-      "An interface is a promise. Code is what keeps it. In between there are users, technical constraints, search visibility and real objectives.",
+      "In between there are users, technical constraints, search visibility and real objectives.",
       "I trained in UX/UI design, worked on dozens of websites, and I'm now learning programming in depth at École 42. It's the whole picture I enjoy thinking about.",
     ],
+    split: {
+      design: "Interface",
+      code: "Code",
+      frame: "Mock-up — discovery call",
+      file: "DiscoveryCall.tsx",
+      css: "card.css",
+      slider: "Compare the interface and its code",
+      value: "{design}% interface, {code}% code",
+      caption: "Drag the handle: the same card, designed then coded.",
+      card: {
+        eyebrow: "Discovery call",
+        title: "Let's talk about your site.",
+        text: "Reply within 24 business hours.",
+        team: "NextLine",
+        cta: "Pick a time slot",
+      },
+    },
+    pillarsLabel: "One job, five skill sets",
     pillars: [
       { title: "Design", body: "Understanding needs, structuring, drawing clear interfaces." },
       { title: "Technology", body: "Knowing what's feasible, and how it gets built." },
@@ -152,6 +172,18 @@ const en: Dictionary = {
     label: "Selected work",
     title: "Six projects, six ways of solving a problem.",
     note: "Two real projects, four personal concepts — each one clearly labelled.",
+    carousel: {
+      name: "The six projects",
+      role: "carousel",
+      slide: "project",
+      of: "{n} of {total}",
+      hint: "Swipe to see all six projects",
+      pause: "Pause the slideshow",
+      play: "Resume the slideshow",
+      goTo: "Go to project",
+      drag: "Drag",
+      open: "Open",
+    },
   },
   expertise: {
     label: "Expertise",

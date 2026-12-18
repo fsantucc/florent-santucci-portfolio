@@ -3,14 +3,9 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Availability } from "@/components/ui/Availability";
 import { FitText } from "@/components/ui/FitText";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { StatusTag } from "@/components/ui/StatusTag";
 import { CertBand } from "@/components/ui/CertBand";
-import { CaseVideo } from "@/components/case/CaseVideo";
 import { ExperienceBand } from "@/components/experience/ExperienceBand";
-import { liveSiteLabels } from "@/components/case/live-labels";
-import { LiveSite } from "@/components/case/LiveSite";
-import { NextLinePoster } from "@/components/visuals/NextLine";
-import { ProjectVisual } from "@/components/visuals/ProjectVisual";
+import { ProjectVisual, coverRatios } from "@/components/visuals/ProjectVisual";
 import { getDictionary } from "@/content/dictionaries";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -18,24 +13,36 @@ import { buildExpertiseGroups } from "@/lib/expertise";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { ExpertiseIndex } from "./ExpertiseIndex";
+import { ProjectCarousel } from "./ProjectCarousel";
+import { PromiseSplit } from "./PromiseSplit";
 import { SortField } from "./SortField";
 
 export function HomeView({
   locale,
-  liveEmbed = false,
   certLogos = {},
 }: {
   locale: Locale;
-  /** nextline.ch accepte l'iframe (vérifié côté serveur) : sinon, seulement la capture. */
-  liveEmbed?: boolean;
   /** Logos des certifications Google (bandeau défilant). */
   certLogos?: Record<string, string>;
 }) {
   const t = getDictionary(locale);
-  // Accueil : 3 projets en grand (deux réels, un produit), les autres en lignes compactes
-  const featuredSlugs = ["nextline", "pycraft", "nexus"];
-  const featured = featuredSlugs.flatMap((slug) => projects.filter((p) => p.slug === slug));
-  const others = projects.filter((p) => !featuredSlugs.includes(p.slug));
+  // Les six projets, dans l'ordre du portfolio, pour le carrousel (vignettes rendues ici, côté serveur)
+  const slides = projects.map((project) => {
+    const c = project.content[locale];
+    return {
+      slug: project.slug,
+      href: href(locale, "work", project.slug),
+      index: project.index,
+      title: c.title,
+      category: c.category,
+      summary: c.summary,
+      designation: c.designation,
+      status: project.status,
+      bg: project.theme.bg,
+      ratio: coverRatios[project.cover] ?? 0.6,
+      visual: <ProjectVisual visual={project.cover} locale={locale} cover />,
+    };
+  });
   const labels = {
     shuffle: t.hero.shuffle,
     sorting: t.hero.sorting,
@@ -109,20 +116,38 @@ export function HomeView({
       </section>
 
       {/* ── APPROCHE ──────────────────────────────────────────── */}
-      <section id="approche" className="section intro">
+      <section id="approche" className="section intro" aria-labelledby="approche-title">
         <div className="container">
-          <SectionHead label={t.intro.label} title={t.intro.title} />
+          <div className="grid section-head intro__head">
+            <p className="label">{t.intro.label}</p>
+            <h2 id="approche-title" className="h2 intro__title" data-reveal>
+              {richTitle(t.intro.title)}
+            </h2>
+          </div>
+
           <div className="grid intro__body">
-            <div className="intro__text prose">
-              {t.intro.body.map((p) => (
-                <p key={p} data-reveal>
+            <div className="intro__split" data-reveal>
+              <PromiseSplit labels={t.intro.split} />
+            </div>
+            <div className="intro__text">
+              <p className="intro__quote serif" data-reveal>
+                {t.intro.quote}
+              </p>
+              {t.intro.body.map((p, i) => (
+                <p key={p} className="intro__para" data-reveal style={{ "--i": i + 1 } as React.CSSProperties}>
                   {p}
                 </p>
               ))}
             </div>
-            <ol className="intro__pillars" role="list">
+          </div>
+
+          {/* Cinq savoir-faire : cinq barres de métal qui se rejoignent en une seule pièce */}
+          <div className="intro__skills">
+            <p className="label intro__skills-label">{t.intro.pillarsLabel}</p>
+            <ol className="intro__pillars" role="list" data-reveal>
               {t.intro.pillars.map((pillar, i) => (
-                <li key={pillar.title} className="intro__pillar" data-reveal style={{ "--i": i } as React.CSSProperties}>
+                <li key={pillar.title} className="intro__pillar" style={{ "--i": i } as React.CSSProperties}>
+                  <span className="intro__bar" aria-hidden="true" />
                   <span className="intro__pillar-index">0{i + 1}</span>
                   <span className="intro__pillar-title">{pillar.title}</span>
                   <span className="intro__pillar-body">{pillar.body}</span>
@@ -136,89 +161,21 @@ export function HomeView({
       {/* ── MÉTHODES : tapez S-E-O ou S-E-A (expériences chargées à la demande) ── */}
       <ExperienceBand locale={locale} labels={t.methods} contactId="contact" caseHref={href(locale, "work", "localflow")} />
 
-      {/* ── PROJETS CHOISIS ───────────────────────────────────── */}
+      {/* ── PROJETS CHOISIS : carrousel des six projets ─────────── */}
       <section className="section selected" aria-labelledby="selected-title">
         <div className="container">
           <SectionHead id="selected-title" label={t.selected.label} title={t.selected.title} aside={t.selected.note} />
-          <ol className="features" role="list">
-            {featured.map((project, i) => {
-              const c = project.content[locale];
-              const text = (
-                <>
-                  <span className="feature__index mono">{project.index}</span>
-                  <h3 className="feature__title">{c.title}</h3>
-                  <p className="feature__category mono">{c.category}</p>
-                  <p className="feature__summary">{c.summary}</p>
-                  <p className="feature__meta">
-                    <StatusTag status={project.status} label={c.designation} />
-                  </p>
-                  <span className="feature__cta mono">
-                    {t.common.readCase} <span aria-hidden="true">→</span>
-                  </span>
-                </>
-              );
-              // Visuel qu'on manipule (site à faire défiler, vidéo avec Pause) : il ne peut pas
-              // être dans le lien ; seul le texte mène à l'étude de cas.
-              const interactive = project.liveUrl ? (
-                <LiveSite
-                  url={project.liveUrl}
-                  poster={<NextLinePoster locale={locale} />}
-                  variant="card"
-                  embed={liveEmbed}
-                  labels={liveSiteLabels(t, locale)}
-                />
-              ) : project.coverVideo && c.coverVideo ? (
-                <CaseVideo
-                  {...project.coverVideo}
-                  title={c.coverVideo.title}
-                  labels={{ play: t.casePage.videoPlay, pause: t.casePage.videoPause, badge: t.casePage.videoBadge }}
-                />
-              ) : null;
-              return (
-                <li key={project.slug} className={`feature feature--${i}`} data-reveal>
-                  {interactive ? (
-                    <div className="feature__link feature__link--split">
-                      <div className="feature__visual feature__visual--live" style={{ background: project.theme.bg }}>
-                        {interactive}
-                      </div>
-                      <Link href={href(locale, "work", project.slug)} className="feature__text feature__hit">
-                        {text}
-                      </Link>
-                    </div>
-                  ) : (
-                    <Link href={href(locale, "work", project.slug)} className="feature__link">
-                      <div className="feature__visual" style={{ background: project.theme.bg }}>
-                        <ProjectVisual visual={project.cover} locale={locale} cover />
-                      </div>
-                      <div className="feature__text">{text}</div>
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-
-          {/* Les autres projets, en lignes compactes */}
-          <ol className="compact-list" role="list">
-            {others.map((project) => {
-              const c = project.content[locale];
-              return (
-                <li key={project.slug} className="compact" data-reveal>
-                  <Link href={href(locale, "work", project.slug)} className="compact__link">
-                    <span className="compact__index mono">{project.index}</span>
-                    <span className="compact__title">{c.title}</span>
-                    <span className="compact__summary">{c.summary}</span>
-                    <span className="compact__meta">
-                      <StatusTag status={project.status} label={c.designation} />
-                    </span>
-                    <span className="compact__thumb" style={{ background: project.theme.bg }} aria-hidden="true">
-                      <ProjectVisual visual={project.cover} locale={locale} cover />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+        </div>
+        <ProjectCarousel
+          slides={slides}
+          labels={{
+            ...t.selected.carousel,
+            previous: t.common.previous,
+            next: t.common.next,
+            readCase: t.common.readCase,
+          }}
+        />
+        <div className="container">
           <p className="selected__all">
             <Link href={href(locale, "work")} className="btn btn--ghost">
               {t.common.viewAll} <span className="btn__arrow" aria-hidden="true">→</span>
@@ -250,6 +207,30 @@ export function HomeView({
       <ContactBand locale={locale} />
     </>
   );
+}
+
+/**
+ * Titre de l'Approche : [[mot]] devient le mot « design », dessiné comme un calque sélectionné ;
+ * {{mot}} devient le mot « technique », écrit en police de code avec un curseur.
+ */
+function richTitle(text: string) {
+  return text.split(/(\[\[[^\]]+\]\]|\{\{[^}]+\}\})/).map((part, i) => {
+    if (part.startsWith("[[")) {
+      return (
+        <span key={i} className="intro__word intro__word--design">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    if (part.startsWith("{{")) {
+      return (
+        <span key={i} className="intro__word intro__word--code">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    return part;
+  });
 }
 
 export function ContactBand({

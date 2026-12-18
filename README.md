@@ -171,8 +171,8 @@ mettre à jour `portrait` dans `src/content/site.ts`.
 
 ### NextLine : une capture datée, et le vrai site sur demande
 
-Partout où NextLine apparaît avec son visuel (carte de l'accueil, page Projets, étude de
-cas), une fenêtre de navigateur montre **une capture de nextline.ch**, datée dans la légende
+Sur la page Projets et dans l'étude de cas, une fenêtre de navigateur montre **une capture
+de nextline.ch**, datée dans la légende
 (`public/projects/nextline/`, `src/components/visuals/NextLine.tsx`). Rien n'est chargé
 depuis nextline.ch tant que le visiteur ne le demande pas : la page reste légère, et aucun
 tiers ne reçoit son adresse IP à son insu (politique de confidentialité, section dédiée).
@@ -196,7 +196,43 @@ Quand nextline.ch change, refaire les captures : `npm run nextline:capture` (le 
 cookies est refusé avant chaque capture), puis mettre à jour la date `NEXTLINE_CAPTURED_ON`
 dans `NextLine.tsx` et celle des légendes dans `projects/nextline/fr.ts` et `en.ts`.
 
-Sur la carte de l'accueil, PyCraft montre de même sa vidéo (`coverVideo` du projet).
+L'étude de cas de PyCraft montre de même sa vidéo (`coverVideo` du projet). L'accueil, lui,
+présente les six projets en vignettes fixes dans le carrousel (voir ci-dessous) : rien
+n'y est chargé depuis nextline.ch, et aucune vidéo.
+
+### Accueil : « Approche » et carrousel des projets
+
+**Approche** (`HomeView.tsx`, styles dans `src/styles/home.css`) :
+
+- Titre : dans `intro.title` des dictionnaires, `[[mot]]` s'affiche comme un calque
+  sélectionné (italique, cadre et poignées vermillon) et `{{mot}}` en police de code avec un
+  curseur qui clignote (`Le [[design]] et la {{technique}}…`).
+- **La même carte, en maquette et en code** (`PromiseSplit.tsx`) : la carte « Appel
+  découverte » et son code TSX sont superposés au même endroit ; la poignée passe de l'un à
+  l'autre (souris, doigt, ou flèches du clavier sur le curseur invisible). À la première
+  apparition, la poignée fait un aller-retour pour montrer qu'elle bouge. Textes : `intro.split`.
+- Les cinq savoir-faire (`intro.pillars`) : cinq barres de métal, séparées et inégales, qui se
+  rejoignent en une seule pièce quand la liste apparaît ; au survol, la barre passe au vermillon.
+  Sur mobile, les barres forment un rail vertical.
+
+**Projets choisis** (`ProjectCarousel.tsx`) : les six projets, dans l'ordre de
+`src/content/projects/index.ts`.
+
+- Défile seul (6,5 s par projet : `DURATION_MS`) ; la jauge du projet affiché se remplit et
+  sert de minuteur. S'arrête au survol, au focus clavier, pendant un glissé, hors écran et
+  onglet masqué ; bouton Pause permanent. Rien d'automatique si le système demande moins
+  d'animations.
+- Se parcourt au doigt (défilement natif, aimanté), à la souris (on tire la piste ; une bulle
+  « Glisser / Ouvrir » suit le pointeur), aux flèches, aux jauges et au clavier (← →).
+  Un clic sur un projet voisin l'amène au premier plan ; un clic sur le projet affiché ouvre
+  son étude de cas.
+- Ce qui montre qu'on peut glisser : le projet suivant dépasse à droite, l'invitation
+  « Glissez pour voir les six projets » (avec son geste animé), et un petit élan de la piste
+  la première fois qu'elle apparaît.
+- Chaque vignette tient entière dans son cadre grâce à ses proportions, notées dans
+  `coverRatios` (`src/components/visuals/ProjectVisual.tsx`) : à remesurer si une
+  couverture change de forme.
+- Textes : `selected.carousel` dans les dictionnaires.
 
 ### Expériences cachées « SEO », « SEA » et « SEM » (tapez seo, sea ou sem)
 
@@ -270,7 +306,7 @@ src/
     sitemap.ts · robots.ts · icon.svg
   components/
     layout/   Nav (menu mobile, sélecteur FR/EN, lien NextLine), Footer, SiteShell, MotionEffects
-    home/     HomeView (+ bandeau Contact), SortField (élément signature), ExpertiseIndex
+    home/     HomeView (+ bandeau Contact), SortField (élément signature), ProjectCarousel, PromiseSplit, ExpertiseIndex
     experience/ ExperienceBand (bandeau seo / sea / sem), ExperienceDialog (fenêtre), SeoVisuals, SeaVisuals, SemVisuals, shared
     work/     WorkView, WorkIndex (filtre + aperçu)
     case/     CaseStudyView (+ « En 30 secondes »), Blocks, LiveSite (fenêtre nextline.ch), CaseVideo
